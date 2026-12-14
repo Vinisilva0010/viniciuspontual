@@ -236,7 +236,7 @@ export default function AboutPage() {
               04. Academic Foundation: Computer Science &amp; Bioinformatics
             </h2>
             <p>
-              Graduated with a Bachelor&apos;s degree in Computer Science, my research is currently focused toward postgraduate work in <strong>Bioinformatics</strong>. The goal is to advance work at the intersection of large-scale computational biology, machine learning models, and privacy-preserving cryptographic protocols for sensitive biological data.
+              Finishing a Bachelor&apos;s degree in Computer Science (class of 2026), I am preparing for postgraduate work in <strong>Bioinformatics</strong>. The goal is to advance work at the intersection of large-scale computational biology, machine learning models, and privacy-preserving cryptographic protocols for sensitive biological data.
             </p>
             <p>
               This rigorous research directly influences the software I build: prioritizing statistical validity, precise algorithmic modeling, and strict mathematical guarantees over system integrity.
