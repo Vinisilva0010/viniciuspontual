@@ -6,10 +6,11 @@
   },
   "about": {
     "title": "ABOUT ME",
-    "bio_1": "I am finishing my B.S. in Computer Science (class of 2026) and have spent the last 3+ years focused on blockchain, mainly Solana. My core stack is Rust, Anchor, and TypeScript, plus Python for automations.",
-    "bio_2": "I build and run trading bots for myself and have developed custom flash loan and arbitrage bots for clients. On the security side, I build backend layers that monitor system access alongside AI agents to catch and block exploits before damage happens.",
-    "bio_3": "I also take on projects to design and build complete dApp interfaces from scratch with high visual quality. I've built RWA and DePIN projects for hackathons that ended up having their codebases acquired by companies.",
-    "bio_4": "I run Zanvexis to manage these initiatives, and I'm currently prepping for a master's in bioinformatics, connecting data analysis, AI, and crypto."
+    "bio_1": "Software engineer with over 3 years building systems in Rust, Python, and TypeScript, across three areas: AI agents, blockchain, and both together. B.S. in Computer Science, based in São Paulo, founder of Zanvexis since 2024.",
+    "bio_2": "In AI agents, I build the control layer between the agent and its tools: spending limits reserved before the call, human approval for irreversible actions, and a hash-chained audit record, in a Rust workspace with 6 crates and 135 tests. I also build automated pull request review in 5 fixed steps, where free checks run first and the AI only reports, never approves.",
+    "bio_3": "In blockchain, I build programs and infrastructure on Solana in Rust and Anchor: DeFi integrations, trading tools with backtesting and alerts, and verification of assets and physical products with NFC chips and on-chain passports.",
+    "bio_4": "Where both meet, I design systems where an AI agent operates with signatures and money without the company having access to the user's credential: authorization, limits, approval, and proof of every action. It is the part that requires both kinds of knowledge at the same time, and it is where I work today.",
+    "bio_5": "Core stack: Rust, Solana, Anchor, Python, TypeScript, Go, PostgreSQL, MCP, EIP-712, TDD."
   },
   "skills": {
     "title": "TECHNICAL SKILLS",
@@ -17,7 +18,7 @@
     "rust_desc": "Low-level security, high-throughput systems, trading bots, and core Solana infrastructure.",
     "go_desc": "Concurrent and resilient backends with relational databases. Easy to maintain, fast, and rock-solid.",
     "python_desc": "Advanced data analysis, automation pipelines, specialized security tooling, and high-speed search engines.",
-    "typescript_desc": "Full-stack development with Next.js, React, and Node for high-fidelity web dApps and platforms.",
+    "typescript_desc": "Web dApps and platforms with Next.js and Node.",
     "db_desc": "Relational architecture with PostgreSQL and raw SQL, optimized for Go and Rust services.",
     "blockchain_title": "Blockchain & Web3",
     "backend_title": "Backend & Infrastructure",

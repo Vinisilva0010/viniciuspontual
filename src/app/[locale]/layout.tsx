@@ -21,7 +21,7 @@ export async function generateMetadata({
   const { locale } = await params;
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://viniciuspontual.zanvexis.com"),
-    title: "Vinicius S. Pontual | Software Engineer",
+    title: "Vinicius Silva Pontual | AI Agent Engineer",
     description: DESCRIPTIONS[locale] ?? DESCRIPTIONS.en,
   };
 }

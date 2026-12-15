@@ -17,7 +17,7 @@ export default function HomePage() {
         <div className="w-36 h-36 sm:w-44 sm:h-44 border-4 border-black bg-neutral-200 shrink-0 relative overflow-hidden">
           <Image
             src="/profile.jpg"
-            alt="Vinicius S. Pontual"
+            alt="Vinicius Silva Pontual"
             fill
             className="object-cover"
             priority
@@ -26,11 +26,11 @@ export default function HomePage() {
 
         <div className="flex flex-col gap-3">
           <h1 className="text-4xl sm:text-6xl font-black text-black tracking-tight uppercase">
-            Vinicius S. Pontual
+            Vinicius Silva Pontual
           </h1>
 
           <p className="text-lg sm:text-xl font-extrabold text-black tracking-tight">
-            Systems Engineer | Rust, Solana &amp; Go Backend Specialist
+            AI Agent Engineer | Rust, Solana &amp; Go Backend
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -92,6 +92,7 @@ export default function HomePage() {
           <p>{tAbout("bio_2")}</p>
           <p>{tAbout("bio_3")}</p>
           <p>{tAbout("bio_4")}</p>
+          <p>{tAbout("bio_5")}</p>
         </div>
       </section>
 
