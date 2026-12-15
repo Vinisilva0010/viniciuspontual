@@ -28,6 +28,8 @@
     "title": "PROJECTS & PRODUCTION ARCHITECTURES",
     "subtitle": "Since January 2024, operating through Zanvexis to engineer high-throughput infrastructure and mission-critical systems for clients.",
     "view_case": "Read full case study →",
+    
+    
     "view_demo": "View demo →",
     "items": {
       "ssi_identity": {
@@ -70,11 +72,12 @@
         "category": "RWA / Hardware Security / Solana",
         "description": "Physical auto parts verification pairing an unclonable cryptographic microchip to a Solana digital passport. Creates a dual identity: uncopiable physical proof paired with an immutable on-chain ledger tracking provenance, custody, and resale transparently."
       },
-      "parity": {
+            "parity": {
         "title": "Parity — Tokenized Stock Verification on Solana",
         "category": "Tokenized Equities / Token-2022 / Solana",
         "description": "The same US stock trades on Solana as several tokens from different issuers, and they are not equally safe to hold. Parity takes a ticker and answers before you spend anything: whether the token comes from a verified issuer or an impostor, what a real $1K, $10K or $100K order costs to enter using live Jupiter quotes, and which Token-2022 powers the issuer kept over your balance. In mainnet measurements, 30 of 32 tracked tokens can be frozen by the issuer and 13 had no tradable route at all."
       },
+      
       "strata_protocol": {
         "title": "STRATA Protocol — Structured Tranches (FIDC) On-Chain",
         "category": "DeFi / Structured Finance / Anchor",
@@ -106,34 +109,35 @@
         "description": "Freelancer invoicing platform connecting Phantom wallets. Accepts cross-chain payments settled into USDC on Base via Kirapay with state settlement confirmed by Anchor on Solana."
       },
       "common": {
-        "nav": {
-          "home": "HOME",
-          "services": "SERVICES",
-          "projects": "PROJECTS",
-          "aiDropdown": "AI",
-          "about": "ABOUT",
-          "cta": "TALK TO ME [›]",
-          "directory": "DIRECTORY",
-          "operations": "OPERATIONS",
-          "direct_contact": "DIRECT CONTACT",
-          "close": "Close Menu",
-          "open": "Open Menu"
-        },
-        "footer": {
-          "tagline": "[ WEB3 INFRASTRUCTURE & HFT ]",
-          "location": "Brazil, BR // EST. 2024",
-          "description": "Systems in Rust, Solana, Go and high-fidelity smart contracts.",
-          "rights": "© 2026 ZANVEXIS // ALL RIGHTS RESERVED",
-          "about": "About",
-          "contact": "Contact",
-          "privacy": "Privacy",
-          "terms": "Terms",
-          "col_zanvexis": "// Zanvexis Prod",
-          "col_proprietary": "// Proprietary & RWA",
-          "col_ai": "// AI & Autonomous Systems",
-          "col_network": "// Terminal & Network"
-        }
-      }
+    "nav": {
+      "home": "HOME",
+      "services": "SERVICES",
+      "projects": "PROJECTS",
+      "aiDropdown": "AI",
+      "about": "ABOUT",
+      "cta": "TALK TO ME [›]",
+      "directory": "DIRECTORY",
+      "operations": "OPERATIONS",
+      "direct_contact": "DIRECT CONTACT",
+      "close": "Close Menu",
+      "open": "Open Menu"
+    },
+    "footer": {
+      "tagline": "[ WEB3 INFRASTRUCTURE & HFT ]",
+      "location": "Brazil, BR // EST. 2024",
+      "description": "Systems in Rust, Solana, Go and high-fidelity smart contracts.",
+      "rights": "© 2026 ZANVEXIS // ALL RIGHTS RESERVED",
+      "about": "About",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "col_zanvexis": "// Zanvexis Prod",
+      "col_proprietary": "// Proprietary & RWA",
+      "col_ai": "// AI & Autonomous Systems",
+      "col_network": "// Terminal & Network"
+    }
+  }
+  
     }
   },
   "aiKnowledge": {
@@ -166,6 +170,7 @@
         "badge": "CLI / Engine",
         "description": "Coding AI agents write more code than any human can read line by line. Reading everything isn't scalable. Reading nothing is unsafe. This tool automatically audits every pull request so you only focus on code that actually requires human review."
       },
+
       "trend_pullback": {
         "title": "trend-pullback",
         "category": "Quantitative Trading",
@@ -207,4 +212,7 @@
       }
     }
   }
+
+  
 }
+
