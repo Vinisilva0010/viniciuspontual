@@ -6,11 +6,11 @@
   },
   "about": {
     "title": "ABOUT ME",
-    "bio_1": "I hold a B.S. in Computer Science and have spent the last 3+ years focused on blockchain, mainly Solana. My core stack is Rust, Anchor, and TypeScript, plus Python for automations.",
-    "bio_2": "I build and run trading bots for myself and have developed custom flash loan and arbitrage bots for clients. On the security side, I build backend layers that monitor system access alongside AI agents to catch and block exploits before damage happens.",
-    "bio_3": "I also take on projects to design and build complete dApp interfaces from scratch with high visual quality. I've built RWA and DePIN projects for hackathons that ended up having their codebases acquired by companies.",
-    "bio_4": "I run Zanvexis to manage these initiatives, and I'm currently prepping for a master's in bioinformatics, connecting data analysis, AI, and crypto.",
-    "bio_5": "Since January 2024, through Zanvexis, I also build scheduling and finance systems for clinics, grooming studios and shops, one of them handling 2,000+ appointments a month. I am looking for a mid-level (pleno) AI agent engineering or Forward Deployed Engineer role, remote from Brazil. English: advanced reading, conversation in development."
+    "bio_1": "Software engineer with over 3 years building systems in Rust, Python, and TypeScript, across three areas: AI agents, blockchain, and both together. B.S. in Computer Science, based in São Paulo, founder of Zanvexis since 2024.",
+    "bio_2": "In AI agents, I build the control layer between the agent and its tools: spending limits reserved before the call, human approval for irreversible actions, and a hash-chained audit record, in a Rust workspace with 6 crates and 135 tests. I also build automated pull request review in 5 fixed steps, where free checks run first and the AI only reports, never approves.",
+    "bio_3": "In blockchain, I build programs and infrastructure on Solana in Rust and Anchor: DeFi integrations, trading tools with backtesting and alerts, and verification of assets and physical products with NFC chips and on-chain passports.",
+    "bio_4": "Where both meet, I design systems where an AI agent operates with signatures and money without the company having access to the user's credential: authorization, limits, approval, and proof of every action. It is the part that requires both kinds of knowledge at the same time, and it is where I work today.",
+    "bio_5": "Core stack: Rust, Solana, Anchor, Python, TypeScript, Go, PostgreSQL, MCP, EIP-712, TDD."
   },
   "skills": {
     "title": "TECHNICAL SKILLS",
@@ -28,8 +28,6 @@
     "title": "PROJECTS & PRODUCTION ARCHITECTURES",
     "subtitle": "Since January 2024, operating through Zanvexis to engineer high-throughput infrastructure and mission-critical systems for clients.",
     "view_case": "Read full case study →",
-    
-    
     "view_demo": "View demo →",
     "items": {
       "ssi_identity": {
@@ -72,12 +70,11 @@
         "category": "RWA / Hardware Security / Solana",
         "description": "Physical auto parts verification pairing an unclonable cryptographic microchip to a Solana digital passport. Creates a dual identity: uncopiable physical proof paired with an immutable on-chain ledger tracking provenance, custody, and resale transparently."
       },
-            "parity": {
+      "parity": {
         "title": "Parity — Tokenized Stock Verification on Solana",
         "category": "Tokenized Equities / Token-2022 / Solana",
         "description": "The same US stock trades on Solana as several tokens from different issuers, and they are not equally safe to hold. Parity takes a ticker and answers before you spend anything: whether the token comes from a verified issuer or an impostor, what a real $1K, $10K or $100K order costs to enter using live Jupiter quotes, and which Token-2022 powers the issuer kept over your balance. In mainnet measurements, 30 of 32 tracked tokens can be frozen by the issuer and 13 had no tradable route at all."
       },
-      
       "strata_protocol": {
         "title": "STRATA Protocol — Structured Tranches (FIDC) On-Chain",
         "category": "DeFi / Structured Finance / Anchor",
@@ -109,35 +106,34 @@
         "description": "Freelancer invoicing platform connecting Phantom wallets. Accepts cross-chain payments settled into USDC on Base via Kirapay with state settlement confirmed by Anchor on Solana."
       },
       "common": {
-    "nav": {
-      "home": "HOME",
-      "services": "SERVICES",
-      "projects": "PROJECTS",
-      "aiDropdown": "AI",
-      "about": "ABOUT",
-      "cta": "TALK TO ME [›]",
-      "directory": "DIRECTORY",
-      "operations": "OPERATIONS",
-      "direct_contact": "DIRECT CONTACT",
-      "close": "Close Menu",
-      "open": "Open Menu"
-    },
-    "footer": {
-      "tagline": "[ WEB3 INFRASTRUCTURE & HFT ]",
-      "location": "Brazil, BR // EST. 2024",
-      "description": "Systems in Rust, Solana, Go and high-fidelity smart contracts.",
-      "rights": "© 2026 ZANVEXIS // ALL RIGHTS RESERVED",
-      "about": "About",
-      "contact": "Contact",
-      "privacy": "Privacy",
-      "terms": "Terms",
-      "col_zanvexis": "// Zanvexis Prod",
-      "col_proprietary": "// Proprietary & RWA",
-      "col_ai": "// AI & Autonomous Systems",
-      "col_network": "// Terminal & Network"
-    }
-  }
-  
+        "nav": {
+          "home": "HOME",
+          "services": "SERVICES",
+          "projects": "PROJECTS",
+          "aiDropdown": "AI",
+          "about": "ABOUT",
+          "cta": "TALK TO ME [›]",
+          "directory": "DIRECTORY",
+          "operations": "OPERATIONS",
+          "direct_contact": "DIRECT CONTACT",
+          "close": "Close Menu",
+          "open": "Open Menu"
+        },
+        "footer": {
+          "tagline": "[ WEB3 INFRASTRUCTURE & HFT ]",
+          "location": "Brazil, BR // EST. 2024",
+          "description": "Systems in Rust, Solana, Go and high-fidelity smart contracts.",
+          "rights": "© 2026 ZANVEXIS // ALL RIGHTS RESERVED",
+          "about": "About",
+          "contact": "Contact",
+          "privacy": "Privacy",
+          "terms": "Terms",
+          "col_zanvexis": "// Zanvexis Prod",
+          "col_proprietary": "// Proprietary & RWA",
+          "col_ai": "// AI & Autonomous Systems",
+          "col_network": "// Terminal & Network"
+        }
+      }
     }
   },
   "aiKnowledge": {
@@ -170,7 +166,6 @@
         "badge": "CLI / Engine",
         "description": "Coding AI agents write more code than any human can read line by line. Reading everything isn't scalable. Reading nothing is unsafe. This tool automatically audits every pull request so you only focus on code that actually requires human review."
       },
-
       "trend_pullback": {
         "title": "trend-pullback",
         "category": "Quantitative Trading",
@@ -212,7 +207,4 @@
       }
     }
   }
-
-  
 }
-
