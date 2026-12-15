@@ -8,11 +8,23 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import "../globals.css";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://viniciuspontual.zanvexis.com"),
-  title: "Vinicius Silva | Software Engineer",
-  description: "Engenharia de software focada em sistemas de alta performance, blockchain e arquiteturas seguras.",
+const DESCRIPTIONS: Record<string, string> = {
+  pt: "Engenharia de software focada em sistemas de alta performance, blockchain e arquiteturas seguras.",
+  en: "Software engineering focused on high-performance systems, blockchain and secure architectures.",
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://viniciuspontual.zanvexis.com"),
+    title: "Vinicius S. Pontual | Software Engineer",
+    description: DESCRIPTIONS[locale] ?? DESCRIPTIONS.en,
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
