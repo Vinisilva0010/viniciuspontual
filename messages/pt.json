@@ -70,7 +70,7 @@
         "category": "RWA / Hardware Security / Solana",
         "description": "Sistema de autenticação física de autopeças combinando chip criptográfico inclonável em cada peça com passaporte digital na Solana. Cria uma identidade dupla: prova física impossível de clonar e histórico completo on-chain com fabricante, custódia e revenda pública verificável."
       },
-      "parity": {
+          "parity": {
         "title": "Parity — Verificação de Ações Tokenizadas na Solana",
         "category": "Ações Tokenizadas / Token-2022 / Solana",
         "description": "A mesma ação americana é negociada na Solana como vários tokens de emissores diferentes, e eles não oferecem o mesmo risco. O Parity recebe um ticker e responde antes de você gastar qualquer coisa: se o token vem de um emissor verificado ou de um impostor, quanto custa de verdade entrar com ordens de US$ 1 mil, 10 mil ou 100 mil usando cotações ao vivo do Jupiter, e quais poderes Token-2022 o emissor manteve sobre o seu saldo. Nas medições na mainnet, 30 dos 32 tokens monitorados podem ser congelados pelo emissor e 13 não tinham nenhuma rota de negociação."
@@ -106,37 +106,37 @@
         "description": "Emissão de faturas conectadas à Phantom. Clientes pagam com qualquer token em qualquer blockchain, liquidação automática em USDC na Base via Kirapay e atualização de status on-chain por programa Anchor na Solana."
       },
       "common": {
-        "nav": {
-          "home": "HOME",
-          "services": "SERVIÇOS",
-          "projects": "PROJETOS",
-          "aiDropdown": "IA",
-          "about": "SOBRE",
-          "cta": "FALE COMIGO [›]",
-          "directory": "DIRETÓRIO",
-          "operations": "OPERAÇÕES",
-          "direct_contact": "CONTATO DIRETO",
-          "close": "Fechar Menu",
-          "open": "Abrir Menu"
-        },
-        "footer": {
-          "tagline": "[ INFRAESTRUTURA WEB3 & HFT ]",
-          "location": "Brasil, BR // EST. 2024",
-          "description": "Sistemas em Rust, Solana, Go e contratos inteligentes de alta fidelidade.",
-          "rights": "© 2026 ZANVEXIS // TODOS OS DIREITOS RESERVADOS",
-          "about": "Sobre",
-          "contact": "Contato",
-          "privacy": "Privacidade",
-          "terms": "Termos",
-          "col_zanvexis": "// Zanvexis Prod",
-          "col_proprietary": "// Proprietary & RWA",
-          "col_ai": "// IA & Sistemas Autônomos",
-          "col_network": "// Terminal & Network"
-        }
-      }
+    "nav": {
+      "home": "HOME",
+      "services": "SERVIÇOS",
+      "projects": "PROJETOS",
+      "aiDropdown": "IA",
+      "about": "SOBRE",
+      "cta": "FALE COMIGO [›]",
+      "directory": "DIRETÓRIO",
+      "operations": "OPERAÇÕES",
+      "direct_contact": "CONTATO DIRETO",
+      "close": "Fechar Menu",
+      "open": "Abrir Menu"
+    },
+    "footer": {
+      "tagline": "[ INFRAESTRUTURA WEB3 & HFT ]",
+      "location": "Brasil, BR // EST. 2024",
+      "description": "Sistemas em Rust, Solana, Go e contratos inteligentes de alta fidelidade.",
+      "rights": "© 2026 ZANVEXIS // TODOS OS DIREITOS RESERVADOS",
+      "about": "Sobre",
+      "contact": "Contato",
+      "privacy": "Privacidade",
+      "terms": "Termos",
+      "col_zanvexis": "// Zanvexis Prod",
+      "col_proprietary": "// Proprietary & RWA",
+      "col_ai": "// IA & Sistemas Autônomos",
+      "col_network": "// Terminal & Network"
+    }
+  }
     }
   },
-  "aiKnowledge": {
+ "aiKnowledge": {
     "sectionTitle": "Conhecimento em IA",
     "exploreButton": "Explorar",
     "cards": {
@@ -166,6 +166,7 @@
         "badge": "CLI / Engine",
         "description": "Agentes de IA para programação escrevem mais código do que uma pessoa consegue ler linha por linha. Ler tudo não é escalável. Não ler nada é inseguro. Essa ferramenta verifica automaticamente todas as solicitações de pull request, para que você possa se concentrar apenas nas solicitações que realmente precisam dela."
       },
+
       "trend_pullback": {
         "title": "trend-pullback",
         "category": "Trading Quantitativo",
