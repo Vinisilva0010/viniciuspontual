@@ -9,7 +9,8 @@
     "bio_1": "I am finishing my B.S. in Computer Science (class of 2026) and have spent the last 3+ years focused on blockchain, mainly Solana. My core stack is Rust, Anchor, and TypeScript, plus Python for automations.",
     "bio_2": "I build and run trading bots for myself and have developed custom flash loan and arbitrage bots for clients. On the security side, I build backend layers that monitor system access alongside AI agents to catch and block exploits before damage happens.",
     "bio_3": "I also take on projects to design and build complete dApp interfaces from scratch with high visual quality. I've built RWA and DePIN projects for hackathons that ended up having their codebases acquired by companies.",
-    "bio_4": "I run Zanvexis to manage these initiatives, and I'm currently prepping for a master's in bioinformatics, connecting data analysis, AI, and crypto."
+    "bio_4": "I run Zanvexis to manage these initiatives, and I'm currently prepping for a master's in bioinformatics, connecting data analysis, AI, and crypto.",
+    "bio_5": "Since January 2024, through Zanvexis, I also build scheduling and finance systems for clinics, grooming studios and shops, one of them handling 2,000+ appointments a month. I am looking for a mid-level (pleno) AI agent engineering or Forward Deployed Engineer role, remote from Brazil. English: advanced reading, conversation in development."
   },
   "skills": {
     "title": "TECHNICAL SKILLS",
@@ -17,7 +18,7 @@
     "rust_desc": "Low-level security, high-throughput systems, trading bots, and core Solana infrastructure.",
     "go_desc": "Concurrent and resilient backends with relational databases. Easy to maintain, fast, and rock-solid.",
     "python_desc": "Advanced data analysis, automation pipelines, specialized security tooling, and high-speed search engines.",
-    "typescript_desc": "Full-stack development with Next.js, React, and Node for high-fidelity web dApps and platforms.",
+    "typescript_desc": "Web dApps and platforms with Next.js and Node.",
     "db_desc": "Relational architecture with PostgreSQL and raw SQL, optimized for Go and Rust services.",
     "blockchain_title": "Blockchain & Web3",
     "backend_title": "Backend & Infrastructure",
