@@ -6,11 +6,11 @@
   },
   "about": {
     "title": "SOBRE MIM",
-    "bio_1": "Sou formado em B.S. em Ciências da Computação e trabalho há mais de 3 anos focado em blockchain, principalmente na Solana. Minha base no dia a dia é Rust, Anchor e TypeScript, além de Python para automações.",
-    "bio_2": "Crio e mantenho bots de trading para uso próprio e já desenvolvi bots de flash loan e arbitragem sob encomenda. Na parte de segurança, programo camadas que rodam por trás dos sistemas para monitorar quem está usando e coloco agentes de IA para vigiar e barrar problemas antes que dê ruim.",
-    "bio_3": "Também pego projetos para criar interfaces e dApps completos do zero, focando em design moderno e boa experiência. Já criei soluções de RWA e DePIN em hackathons que tiveram o código comprado por empresas.",
-    "bio_4": "Atualmente tenho a Zanvexis, onde toco esses projetos, e estou estudando para engatar uma pós em bioinformática, cruzando análise de dados, IA e cripto.",
-    "bio_5": "Desde janeiro de 2024, pela Zanvexis, também construo sistemas de agendamento e finanças para clínicas, estúdios de estética animal e comércios, um deles com mais de 2.000 agendamentos por mês. Procuro vaga pleno de engenharia de agentes de IA ou Forward Deployed Engineer, remoto do Brasil. Inglês: leitura avançada, conversação em desenvolvimento."
+    "bio_1": "Engenheiro de software com mais de 3 anos construindo sistemas em Rust, Python e TypeScript, em três áreas: agentes de IA, blockchain e os dois juntos. Formado em B.S. em Ciências da Computação, baseado em São Paulo, fundador da Zanvexis desde 2024.",
+    "bio_2": "Em agentes de IA, construo a camada de controle que fica entre o agente e as ferramentas: limite de gasto reservado antes da chamada, aprovação humana para ação irreversível e registro de auditoria encadeado por hash, em um workspace Rust com 6 crates e 135 testes. Também construo revisão automática de pull request em 5 passos fixos, onde as verificações gratuitas rodam primeiro e a IA só reporta, nunca aprova.",
+    "bio_3": "Em blockchain, construo programas e infraestrutura na Solana em Rust e Anchor: integrações DeFi, ferramentas de trading com backtest e alerta, e verificação de ativos e de produtos físicos com chip NFC e passaporte on-chain.",
+    "bio_4": "Nos dois juntos, desenho sistemas onde agente de IA opera com assinatura e dinheiro sem a empresa ter acesso à credencial do usuário: autorização, limite, aprovação e prova de cada ação. É a parte que exige os dois conhecimentos ao mesmo tempo, e é onde eu trabalho hoje.",
+    "bio_5": "Stack principal: Rust, Solana, Anchor, Python, TypeScript, Go, PostgreSQL, MCP, EIP-712, TDD."
   },
   "skills": {
     "title": "HABILIDADES TÉCNICAS",
@@ -70,7 +70,7 @@
         "category": "RWA / Hardware Security / Solana",
         "description": "Sistema de autenticação física de autopeças combinando chip criptográfico inclonável em cada peça com passaporte digital na Solana. Cria uma identidade dupla: prova física impossível de clonar e histórico completo on-chain com fabricante, custódia e revenda pública verificável."
       },
-          "parity": {
+      "parity": {
         "title": "Parity — Verificação de Ações Tokenizadas na Solana",
         "category": "Ações Tokenizadas / Token-2022 / Solana",
         "description": "A mesma ação americana é negociada na Solana como vários tokens de emissores diferentes, e eles não oferecem o mesmo risco. O Parity recebe um ticker e responde antes de você gastar qualquer coisa: se o token vem de um emissor verificado ou de um impostor, quanto custa de verdade entrar com ordens de US$ 1 mil, 10 mil ou 100 mil usando cotações ao vivo do Jupiter, e quais poderes Token-2022 o emissor manteve sobre o seu saldo. Nas medições na mainnet, 30 dos 32 tokens monitorados podem ser congelados pelo emissor e 13 não tinham nenhuma rota de negociação."
@@ -106,37 +106,37 @@
         "description": "Emissão de faturas conectadas à Phantom. Clientes pagam com qualquer token em qualquer blockchain, liquidação automática em USDC na Base via Kirapay e atualização de status on-chain por programa Anchor na Solana."
       },
       "common": {
-    "nav": {
-      "home": "HOME",
-      "services": "SERVIÇOS",
-      "projects": "PROJETOS",
-      "aiDropdown": "IA",
-      "about": "SOBRE",
-      "cta": "FALE COMIGO [›]",
-      "directory": "DIRETÓRIO",
-      "operations": "OPERAÇÕES",
-      "direct_contact": "CONTATO DIRETO",
-      "close": "Fechar Menu",
-      "open": "Abrir Menu"
-    },
-    "footer": {
-      "tagline": "[ INFRAESTRUTURA WEB3 & HFT ]",
-      "location": "Brasil, BR // EST. 2024",
-      "description": "Sistemas em Rust, Solana, Go e contratos inteligentes de alta fidelidade.",
-      "rights": "© 2026 ZANVEXIS // TODOS OS DIREITOS RESERVADOS",
-      "about": "Sobre",
-      "contact": "Contato",
-      "privacy": "Privacidade",
-      "terms": "Termos",
-      "col_zanvexis": "// Zanvexis Prod",
-      "col_proprietary": "// Proprietary & RWA",
-      "col_ai": "// IA & Sistemas Autônomos",
-      "col_network": "// Terminal & Network"
-    }
-  }
+        "nav": {
+          "home": "HOME",
+          "services": "SERVIÇOS",
+          "projects": "PROJETOS",
+          "aiDropdown": "IA",
+          "about": "SOBRE",
+          "cta": "FALE COMIGO [›]",
+          "directory": "DIRETÓRIO",
+          "operations": "OPERAÇÕES",
+          "direct_contact": "CONTATO DIRETO",
+          "close": "Fechar Menu",
+          "open": "Abrir Menu"
+        },
+        "footer": {
+          "tagline": "[ INFRAESTRUTURA WEB3 & HFT ]",
+          "location": "Brasil, BR // EST. 2024",
+          "description": "Sistemas em Rust, Solana, Go e contratos inteligentes de alta fidelidade.",
+          "rights": "© 2026 ZANVEXIS // TODOS OS DIREITOS RESERVADOS",
+          "about": "Sobre",
+          "contact": "Contato",
+          "privacy": "Privacidade",
+          "terms": "Termos",
+          "col_zanvexis": "// Zanvexis Prod",
+          "col_proprietary": "// Proprietary & RWA",
+          "col_ai": "// IA & Sistemas Autônomos",
+          "col_network": "// Terminal & Network"
+        }
+      }
     }
   },
- "aiKnowledge": {
+  "aiKnowledge": {
     "sectionTitle": "Conhecimento em IA",
     "exploreButton": "Explorar",
     "cards": {
@@ -166,7 +166,6 @@
         "badge": "CLI / Engine",
         "description": "Agentes de IA para programação escrevem mais código do que uma pessoa consegue ler linha por linha. Ler tudo não é escalável. Não ler nada é inseguro. Essa ferramenta verifica automaticamente todas as solicitações de pull request, para que você possa se concentrar apenas nas solicitações que realmente precisam dela."
       },
-
       "trend_pullback": {
         "title": "trend-pullback",
         "category": "Trading Quantitativo",
