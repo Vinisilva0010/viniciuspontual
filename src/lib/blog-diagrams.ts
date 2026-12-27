@@ -1,0 +1,52 @@
+import type { MechBox, MechStep } from "@/components/projects/InteractiveMechanism";
+// Daily post rule: every post gets an interactive diagram here + text in blog-posts.ts.
+export type BlogDiagram = { accent:string; paper:string; en:{boxes:MechBox[];steps:MechStep[]}; pt:{boxes:MechBox[];steps:MechStep[]} };
+const labels=(pt:boolean)=>pt?{step:"Passo",of:"de",prev:"Voltar",next:"Avançar",play:"Rodar",pause:"Pausar",evidence:"Evidência"}:{step:"Step",of:"of",prev:"Back",next:"Next",play:"Play",pause:"Pause",evidence:"Evidence"};
+export { labels as blogDiagramLabels };
+export const blogDiagrams: Record<string,BlogDiagram> = {
+"advance-plus-half-the-guarantee":{accent:"#14532d",paper:"#f3ead2",
+ en:{boxes:[{label:"Supplier",sub:"R$100k receivable"},{label:"Payer",sub:"confirms debt"},{label:"Agents bid",sub:"advance + guarantee"},{label:"Escrow",sub:"funded in fractions"},{label:"Shortfall",sub:"guarantee cut first"}],
+ steps:[
+  {state:"REGISTER",title:"Supplier registers the receivable",body:"Face R$100,000 due in 60 days. Nothing moves yet.",evidence:"face: R$100,000\nterm: 60 days",active:0},
+  {state:"CONFIRM",title:"Payer confirms with its own signature",body:"No confirmed debt, no auction. The server only relays.",evidence:"payer signature: EIP-712\ndebt confirmed: yes",active:1},
+  {state:"BID",title:"Advance plus half the guarantee",body:"A advances less but locks more first-loss guarantee, so A wins.",evidence:"A 93,800 + 0.5x5,000 = 96,300\nB 94,200 + 0.5x3,000 = 95,700",active:2},
+  {state:"FUND",title:"Investors fund fractions, escrow releases",body:"Release needs payer confirmed, auction closed and funding complete.",evidence:"fee: 350\nsupplier nets: 93,450",active:3},
+  {state:"CUT",title:"Shortfall cuts the winner first",body:"Payer pays 96,000. Winner guarantee absorbs 4,000 before investors.",evidence:"shortfall: 4,000\nguarantee cut: 4,000\ninvestor loss: 0 first",active:4}]},
+ pt:{boxes:[{label:"Fornecedor",sub:"duplicata R$100 mil"},{label:"Sacado",sub:"confirma a dívida"},{label:"Lances",sub:"adianta + garantia"},{label:"Escrow",sub:"frações financiadas"},{label:"Falta",sub:"garantia corta antes"}],
+ steps:[
+  {state:"REGISTRA",title:"Fornecedor registra a duplicata",body:"Face R$100.000 em 60 dias. Nada se move ainda.",evidence:"face: R$100.000\nprazo: 60 dias",active:0},
+  {state:"CONFIRMA",title:"Sacado confirma com a própria assinatura",body:"Sem dívida confirmada, sem leilão. Servidor só retransmite.",evidence:"assinatura do sacado: EIP-712\ndívida confirmada: sim",active:1},
+  {state:"LANCE",title:"Adiantamento mais metade da garantia",body:"A adianta menos, mas trava mais garantia de primeira perda. A vence.",evidence:"A 93.800 + 0,5x5.000 = 96.300\nB 94.200 + 0,5x3.000 = 95.700",active:2},
+  {state:"FINANCIA",title:"Investidores financiam frações, escrow libera",body:"Liberação exige sacado confirmado, leilão fechado e financiamento completo.",evidence:"taxa: 350\nfornecedor recebe: 93.450",active:3},
+  {state:"CORTA",title:"Falta corta o vencedor primeiro",body:"Sacado paga 96.000. Garantia do vencedor absorve 4.000 antes do investidor.",evidence:"falta: 4.000\ngarantia cortada: 4.000\nperda do investidor: 0 primeiro",active:4}]}},
+"encrypted-readings-public-boolean":{accent:"#b45309",paper:"#fdf3e3",
+ en:{boxes:[{label:"Meters",sub:"individual readings"},{label:"Sealed",sub:"FHE encryption"},{label:"Blind sum",sub:"contract adds encrypted"},{label:"KMS",sub:"one boolean"},{label:"Payout",sub:"own amount only"}],
+ steps:[
+  {state:"READ",title:"Each participant has a reading",body:"Publishing it would expose individual consumption.",evidence:"participants: synthetic\nreadings: private",active:0},
+  {state:"SEAL",title:"Readings are encrypted",body:"The contract receives ciphertext, not consumption.",evidence:"input proof: verified\nclear reading on chain: none",active:1},
+  {state:"SUM",title:"Encrypted values are added blind",body:"FHE lets the contract compute without decrypting.",evidence:"aggregate: encrypted\nindividual values: hidden",active:2},
+  {state:"REVEAL",title:"KMS reveals one boolean",body:"Target met or not. That is the whole public reveal.",evidence:"target: 200 kWh\ntargetMet: true",active:3},
+  {state:"PAY",title:"Each decrypts only their own payout",body:"Outsider decrypt and double claim were refused in the proof.",evidence:"27 transactions\nreplay / double claim / outsider: refused",active:4}]},
+ pt:{boxes:[{label:"Medidores",sub:"leituras individuais"},{label:"Selado",sub:"criptografia FHE"},{label:"Soma cega",sub:"contrato soma cifrado"},{label:"KMS",sub:"um booleano"},{label:"Pagamento",sub:"só o próprio valor"}],
+ steps:[
+  {state:"LÊ",title:"Cada participante tem uma leitura",body:"Publicar exporia o consumo individual.",evidence:"participantes: sintéticos\nleituras: privadas",active:0},
+  {state:"SELA",title:"Leituras são criptografadas",body:"O contrato recebe texto cifrado, não consumo.",evidence:"prova de entrada: verificada\nleitura aberta na chain: nenhuma",active:1},
+  {state:"SOMA",title:"Valores cifrados somam no escuro",body:"FHE deixa o contrato calcular sem decifrar.",evidence:"agregado: criptografado\nvalores individuais: ocultos",active:2},
+  {state:"REVELA",title:"KMS revela um booleano",body:"Meta batida ou não. É toda a revelação pública.",evidence:"meta: 200 kWh\nmetaBatida: true",active:3},
+  {state:"PAGA",title:"Cada um decifra só o próprio pagamento",body:"Estranho decifrando e saque duplo foram recusados na prova.",evidence:"27 transações\nreplay / saque duplo / estranho: recusado",active:4}]}},
+"the-model-proposes-the-harness-decides":{accent:"#1d4ed8",paper:"#eef2ff",
+ en:{boxes:[{label:"Model",sub:"proposes action"},{label:"Reserve",sub:"limit before call"},{label:"Harness",sub:"checks policy"},{label:"Human",sub:"irreversible only"},{label:"Audit",sub:"hash-chained record"}],
+ steps:[
+  {state:"PROPOSE",title:"Model proposes, nothing runs yet",body:"Output is a proposal, not a permission.",evidence:"proposal: refund $180",active:0},
+  {state:"RESERVE",title:"Task limit was reserved first",body:"Parallel calls cannot each spend the full budget.",evidence:"task limit: $50\nreserved before call",active:1},
+  {state:"REFUSE",title:"Harness refuses over limit",body:"Deterministic check, before any tool executes.",evidence:"180 > 50\nresult: REFUSED",active:2},
+  {state:"ESCALATE",title:"Human decides irreversible actions",body:"Approval is bound to the exact action and evidence.",evidence:"approval requested\ncontext attached",active:3},
+  {state:"RECORD",title:"Every step leaves proof",body:"Proposal, refusal, approval and execution stay verifiable.",evidence:"audit: hash-chained\nsequence verifiable",active:4}]},
+ pt:{boxes:[{label:"Modelo",sub:"propõe a ação"},{label:"Reserva",sub:"limite antes da chamada"},{label:"Harness",sub:"confere a política"},{label:"Humano",sub:"só irreversível"},{label:"Auditoria",sub:"registro encadeado"}],
+ steps:[
+  {state:"PROPÕE",title:"Modelo propõe, nada roda ainda",body:"Saída é proposta, não permissão.",evidence:"proposta: reembolso US$180",active:0},
+  {state:"RESERVA",title:"Limite da tarefa já estava reservado",body:"Chamadas paralelas não gastam o orçamento inteiro cada uma.",evidence:"limite da tarefa: US$50\nreservado antes da chamada",active:1},
+  {state:"RECUSA",title:"Harness recusa acima do limite",body:"Conferência determinística, antes de qualquer ferramenta.",evidence:"180 > 50\nresultado: RECUSADO",active:2},
+  {state:"ESCALA",title:"Humano decide ação irreversível",body:"Aprovação presa à ação exata e à evidência.",evidence:"aprovação pedida\ncontexto anexado",active:3},
+  {state:"REGISTRA",title:"Cada passo deixa prova",body:"Proposta, recusa, aprovação e execução verificáveis.",evidence:"auditoria: encadeada por hash\nsequência verificável",active:4}]}}
+};

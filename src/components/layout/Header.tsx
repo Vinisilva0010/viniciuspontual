@@ -174,6 +174,10 @@ export default function Navbar() {
               ABOUT
             </Link>
 
+            <Link href="/blog" className={`font-mono text-sm lg:text-base font-black uppercase tracking-wider ${pathname.startsWith("/blog") ? "text-white! underline underline-offset-8 decoration-4" : "text-white!"}`}>
+              BLOG
+            </Link>
+
             {/* Seletor Duplo PT / EN Desktop */}
             <div className="flex items-center border-2 border-white font-mono text-xs font-black">
               <button
@@ -353,6 +357,7 @@ export default function Navbar() {
               </h3>
               <ul className="flex flex-col gap-2.5 font-mono text-sm font-bold">
                 <li><Link href="/sobre" onClick={() => setIsMenuOpen(false)} className="text-neutral-300! hover:text-white! block">ABOUT</Link></li>
+                <li><Link href="/blog" onClick={() => setIsMenuOpen(false)} className="text-neutral-300! hover:text-white! block">BLOG</Link></li>
                 <li><Link href="/contato" onClick={() => setIsMenuOpen(false)} className="text-neutral-300! hover:text-white! block">CONTACT</Link></li>
                 <li><Link href="/privacidade" onClick={() => setIsMenuOpen(false)} className="text-neutral-300! hover:text-white! block">PRIVACY</Link></li>
                 <li><Link href="/faq" onClick={() => setIsMenuOpen(false)} className="text-neutral-300! hover:text-white! block">FAQ</Link></li>
