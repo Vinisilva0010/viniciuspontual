@@ -12,13 +12,13 @@ export default function InteractiveMechanism({ boxes, steps, accent, paper, labe
   }, [playing, steps.length]);
   const s = steps[i];
   return (
-    <section aria-label={s.title} className="border-4 border-black shadow-[8px_8px_0_#000]" style={{ background: paper }}>
+    <section aria-label={s.title} className="border-4 border-black shadow-[8px_8px_0_#000] max-w-full overflow-hidden" style={{ background: paper }}>
       <div className="grid grid-cols-2 md:grid-cols-5 border-b-4 border-black">
         {boxes.map((b, idx) => (
           <button key={b.label} onClick={() => { const t = steps.findIndex((x) => x.active === idx); if (t >= 0) setI(t); setPlaying(false); }}
-            className="text-left p-3 sm:p-4 border-black border-r-2 border-b-2 md:border-b-0 min-h-24 transition-all"
+            className="min-w-0 text-left p-3 sm:p-4 border-black border-r-2 border-b-2 md:border-b-0 min-h-24 transition-all"
             style={{ background: idx === s.active ? accent : "#fff", transform: idx === s.active ? "translateY(-4px)" : "none" }}>
-            <span className="block font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider" style={{ color: idx === s.active ? "#fff" : "#000" }}>{String(idx + 1).padStart(2, "0")} / {b.label}</span>
+            <span className="block font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider break-words" style={{ color: idx === s.active ? "#fff" : "#000" }}>{String(idx + 1).padStart(2, "0")} / {b.label}</span>
             <span className="block text-xs sm:text-sm font-bold mt-2 leading-snug" style={{ color: idx === s.active ? "#fff" : "#000" }}>{b.sub}</span>
           </button>
         ))}

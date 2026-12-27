@@ -13,7 +13,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string;s
 export default async function BlogPostPage({params}:{params:Promise<{locale:string;slug:string}>}){
  const {locale:raw,slug}=await params; const locale=raw==="pt"?"pt":"en"; const post=getBlogPost(slug); if(!post) notFound();
  const c=post[locale]; const pt=locale==="pt"; const diagram=blogDiagrams[post.slug];
- return <main className="mx-auto w-full max-w-4xl px-4 sm:px-6 py-10">
+ return <main className="mx-auto w-full min-w-0 max-w-4xl px-4 sm:px-6 py-10">
   <Link href="/blog" className="font-mono text-sm font-black uppercase underline decoration-2">← Blog</Link>
   <header className="mt-8 border-b-4 border-black pb-8">
    <div className="font-mono text-xs sm:text-sm font-black uppercase tracking-widest text-neutral-600">{formatBlogDate(post.date,locale)} · {post.tags.join(" / ")}</div>

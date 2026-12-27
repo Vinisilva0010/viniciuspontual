@@ -51,7 +51,7 @@ export default async function RootLayout({
       <body className="min-h-screen flex flex-col antialiased bg-[var(--color-base)] text-black">
         <NextIntlClientProvider messages={messages}>
           <Header />
-          <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 pt-28 sm:pt-32 pb-12">
+          <main className="flex-1 min-w-0 max-w-6xl mx-auto w-full px-4 sm:px-6 pt-28 sm:pt-32 pb-12">
             {children}
           </main>
           <Footer />
