@@ -1,5 +1,6 @@
 import { AIKnowledgeSection } from "@/components/AIKnowledgeSection";
 import { SystemDesignSection } from "@/components/SystemDesignSection";
+import MiniArchitecture from "@/components/projects/MiniArchitecture";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -159,6 +160,7 @@ export default function HomePage() {
 
 
 
+
  <AIKnowledgeSection />
 
 
@@ -290,6 +292,36 @@ export default function HomePage() {
 
 
 
+
+        {/* Quatro projetos: mini desenho interativo + descrição. Desktop um em cima do outro, celular carrossel. */}
+        <div className="flex overflow-x-auto pb-4 snap-x snap-mandatory -mx-6 px-6 gap-4 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-col sm:gap-0 sm:overflow-visible">
+          {[
+            { key: "duplicata_viva", slug: "duplicata-viva", accent: "#14532d", paper: "#f3ead2" },
+            { key: "sealed_flex", slug: "sealed-flex", accent: "#b45309", paper: "#fdf3e3" },
+            { key: "agente_local", slug: "agente-local-auditavel", accent: "#7c2d12", paper: "#f7efe3" },
+            { key: "especialista", slug: "especialista-assistido", accent: "#0f766e", paper: "#eef6f1" },
+          ].map((project, index) => (
+            <article key={project.key} className={`w-[85vw] shrink-0 snap-center sm:w-auto sm:shrink flex items-center gap-4 sm:gap-6 py-4 ${index > 0 ? "sm:border-t-2 sm:border-black" : ""}`}>
+              <div className="w-24 sm:w-36 shrink-0">
+                <MiniArchitecture
+                  nodes={tProjects(`featured_items.${project.key}.mini_nodes` as any).split("|")}
+                  accent={project.accent}
+                  paper={project.paper}
+                  label={tProjects(`featured_items.${project.key}.title` as any)}
+                  offset={index}
+                />
+              </div>
+              <div className="space-y-2 min-w-0">
+                <span className="text-xs font-black uppercase tracking-wider block opacity-80">// {tProjects(`featured_items.${project.key}.category` as any)}</span>
+                <h3 className="text-lg sm:text-2xl font-black leading-tight">{tProjects(`featured_items.${project.key}.title` as any)}</h3>
+                <p className="text-sm sm:text-base font-semibold leading-relaxed">{tProjects(`featured_items.${project.key}.description` as any)}</p>
+                <Link href={`/projetos/${project.slug}`} className="inline-block text-sm sm:text-base font-black uppercase underline decoration-2 hover:opacity-80">
+                  {tProjects("view_project")}
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
 
         {/* DEMAIS 6 PROJETOS EM GRID / CARROSSEL NO MOBILE */}
         <div className="flex overflow-x-auto pb-6 pt-2 snap-x snap-mandatory -mx-6 px-6 gap-4 sm:mx-0 sm:px-0 sm:gap-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">

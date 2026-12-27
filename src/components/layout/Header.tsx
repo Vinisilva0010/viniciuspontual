@@ -41,6 +41,10 @@ export default function Navbar() {
   ];
 
   const projectsLinks = [
+    { name: "Duplicata Viva", href: "/projetos/duplicata-viva" },
+    { name: "SealedFlex (FHE)", href: "/projetos/sealed-flex" },
+    { name: "Agente Local Auditável", href: "/projetos/agente-local-auditavel" },
+    { name: "Especialista Assistido", href: "/projetos/especialista-assistido" },
     { name: "Autenticação RWA Autopeças", href: "/projetos/autenticacao-rwa-autopecas-solana" },
     { name: "Protocolo STRATA (FIDC)", href: "/projetos/protocolo-strata-tranches-solana" },
     { name: "IA Médica Federada", href: "/projetos/ia-medica-federada-solana" },
