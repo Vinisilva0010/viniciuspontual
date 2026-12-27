@@ -15,6 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const projectSlugs = [
+    "duplicata-viva",
+    "sealed-flex",
+    "agente-local-auditavel",
+    "especialista-assistido",
     "octopus-crowd-previsoes-esportivas",
     "smartflow-radar-smart-money-solana",
     "faturamento-kirapay-anchor-solana",

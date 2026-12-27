@@ -16,6 +16,10 @@ export default function Footer() {
   ];
 
   const proprietaryProjects = [
+    { title: "Duplicata Viva", slug: "duplicata-viva" },
+    { title: "SealedFlex (FHE)", slug: "sealed-flex" },
+    { title: "Agente Local Auditável", slug: "agente-local-auditavel" },
+    { title: "Especialista Assistido", slug: "especialista-assistido" },
     { title: "RWA Autenticação Autopeças", slug: "autenticacao-rwa-autopecas-solana" },
     { title: "Protocolo STRATA (FIDC)", slug: "protocolo-strata-tranches-solana" },
     { title: "IA Médica Federada", slug: "ia-medica-federada-solana" },

@@ -159,6 +159,35 @@ export default function HomePage() {
 
 
 
+
+      {/* Four new mechanisms with interactive pages */}
+      <section className="space-y-8 border-t-4 border-black pt-10 w-full">
+        <div className="space-y-2">
+          <h2 className="text-2xl sm:text-3xl font-black uppercase text-black tracking-tight">{tProjects("featured_title")}</h2>
+          <p className="font-bold text-base sm:text-lg text-black">{tProjects("featured_subtitle")}</p>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-5">
+          {[
+            { key: "duplicata_viva", slug: "duplicata-viva", accent: "#14532d", paper: "#f3ead2", stamp: "R$ 100k → R$ 93,450" },
+            { key: "sealed_flex", slug: "sealed-flex", accent: "#b45309", paper: "#fdf3e3", stamp: "27 tx / target met" },
+            { key: "agente_local", slug: "agente-local-auditavel", accent: "#7c2d12", paper: "#f7efe3", stamp: "Ed25519 proof chain" },
+            { key: "especialista", slug: "especialista-assistido", accent: "#0f766e", paper: "#eef6f1", stamp: "human signs" },
+          ].map((project) => (
+            <article key={project.key} className="border-4 border-black shadow-[6px_6px_0_#000]" style={{ background: project.paper }}>
+              <Link href={`/projetos/${project.slug}`} className="block p-5 sm:p-7 space-y-4 no-underline group h-full">
+                <div className="flex flex-wrap justify-between gap-3">
+                  <span className="font-mono text-xs font-black uppercase tracking-wider" style={{ color: project.accent }}>// {tProjects(`featured_items.${project.key}.category` as any)}</span>
+                  <span className="font-mono text-xs font-black uppercase border-2 border-black bg-white px-2 py-1">{project.stamp}</span>
+                </div>
+                <h3 className="text-2xl sm:text-4xl font-black leading-none group-hover:underline underline-offset-4 decoration-4">{tProjects(`featured_items.${project.key}.title` as any)}</h3>
+                <p className="text-base font-semibold leading-relaxed">{tProjects(`featured_items.${project.key}.description` as any)}</p>
+                <span className="inline-block font-black uppercase underline decoration-2">{tProjects("view_case")}</span>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
  <AIKnowledgeSection />
 
 
