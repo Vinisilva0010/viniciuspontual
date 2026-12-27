@@ -20,8 +20,8 @@ export type ProjectContent = {
 };
 
 const L = {
-  en: { step: "Step", of: "of", prev: "Prev", next: "Next", play: "Play", pause: "Pause", evidence: "Evidence on screen", real: "What is real", limits: "What is not proven yet", next: "Next proof", repo: "Open repository", back: "All projects", mechanism: "Watch the mechanism", honest: "Honest status" },
-  pt: { step: "Passo", of: "de", prev: "Voltar", next: "Avançar", play: "Tocar", pause: "Pausar", evidence: "Evidência na tela", real: "O que é real", limits: "O que ainda não está provado", next: "Próxima prova", repo: "Abrir repositório", back: "Todos os projetos", mechanism: "Veja o mecanismo", honest: "Estado honesto" },
+  en: { step: "Step", of: "of", prev: "Prev", next: "Next", play: "Play", pause: "Pause", evidence: "Evidence on screen", real: "What is real", limits: "What is not proven yet", proofNext: "Next proof", repo: "Open repository", back: "All projects", mechanism: "Watch the mechanism", honest: "Honest status" },
+  pt: { step: "Passo", of: "de", prev: "Voltar", next: "Avançar", play: "Tocar", pause: "Pausar", evidence: "Evidência na tela", real: "O que é real", limits: "O que ainda não está provado", proofNext: "Próxima prova", repo: "Abrir repositório", back: "Todos os projetos", mechanism: "Veja o mecanismo", honest: "Estado honesto" },
 };
 export const labelsFor = (locale: Locale) => L[locale];
 

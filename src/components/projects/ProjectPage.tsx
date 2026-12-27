@@ -41,7 +41,7 @@ export default function ProjectPage({ slug, locale }: { slug: string; locale: Lo
       </section>
 
       <section className="border-4 border-black bg-black p-6 sm:p-8">
-        <p className="font-mono text-xs font-black uppercase tracking-[.25em]" style={{ color: "#fff" }}>{l.next}</p>
+        <p className="font-mono text-xs font-black uppercase tracking-[.25em]" style={{ color: "#fff" }}>{l.proofNext}</p>
         <p className="text-xl sm:text-2xl font-extrabold leading-snug mt-3" style={{ color: "#fff" }}>{p.next}</p>
         <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-block mt-5 font-black uppercase underline decoration-2" style={{ color: "#fff" }}>{p.repo.replace("https://", "")} ↗</a>
       </section>
