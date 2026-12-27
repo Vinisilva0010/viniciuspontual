@@ -64,14 +64,13 @@
       }
     },
     "current_work_label": "CURRENTLY IN PROGRESS",
-    "featured_title": "NEW MECHANISMS, EXPLAINED INTERACTIVELY",
-    "featured_subtitle": "Four recent builds. Each page animates the mechanism step by step and separates what is real from what is still prototype.",
     "featured_items": {
-      "duplicata_viva": { "title": "Duplicata Viva", "category": "Receivables / Arbitrum / USDG", "description": "Supplier advances a Brazilian receivable only after payer confirmation; agents bid advance plus first-loss guarantee, investors fund fractions, shortfall cuts the winner first." },
-      "sealed_flex": { "title": "SealedFlex", "category": "Zama FHE / BNB testnet proof", "description": "Encrypted meter readings summed blind; KMS revealed only the target boolean in a real 27-transaction BSC testnet proof. Confidential payouts per participant." },
-      "agente_local": { "title": "Local Auditable Agent", "category": "Local agent / signed proof", "description": "Sensitive documents stay inside the company: isolated reader, permission gate, hash-bound human approval and an Ed25519 proof chain with independent verifier." },
-      "especialista": { "title": "Assisted Specialist", "category": "Review desk / human signs", "description": "Agent prepares professional work with source beside every field, marks uncertainty instead of guessing, human approves and signs; corrections become evals." }
+      "duplicata_viva": { "title": "Duplicata Viva", "category": "Receivables / Arbitrum / USDG", "description": "Supplier advances a Brazilian receivable only after payer confirmation; agents bid advance plus first-loss guarantee, investors fund fractions, shortfall cuts the winner first." , "mini_nodes": "Invoice|Payer|Bid|Escrow|Payout" },
+      "sealed_flex": { "title": "SealedFlex", "category": "Zama FHE / BNB testnet proof", "description": "Encrypted meter readings summed blind; KMS revealed only the target boolean in a real 27-transaction BSC testnet proof. Confidential payouts per participant." , "mini_nodes": "Meter|Sealed|Sum|Target|Payout" },
+      "agente_local": { "title": "Local Auditable Agent", "category": "Local agent / signed proof", "description": "Sensitive documents stay inside the company: isolated reader, permission gate, hash-bound human approval and an Ed25519 proof chain with independent verifier." , "mini_nodes": "Doc|Reader|Gate|Approve|Proof" },
+      "especialista": { "title": "Assisted Specialist", "category": "Review desk / human signs", "description": "Agent prepares professional work with source beside every field, marks uncertainty instead of guessing, human approves and signs; corrections become evals." , "mini_nodes": "Source|Prepare|Doubt|Review|Sign" }
     },
+    "view_project": "View project →",
     "personal_title": "PROPRIETARY PROTOCOLS & HACKATHONS",
     "personal_subtitle": "Decentralized protocols, RWA architectures, consumer applications, and high-performance analytics.",
     "personal_items": {

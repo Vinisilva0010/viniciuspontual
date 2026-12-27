@@ -62,14 +62,13 @@
       }
     },
     "current_work_label": "TRABALHANDO NO MOMENTO",
-    "featured_title": "MECANISMOS NOVOS, EXPLICADOS INTERATIVAMENTE",
-    "featured_subtitle": "Quatro construções recentes. Cada página anima o mecanismo passo a passo e separa o que é real do que ainda é protótipo.",
     "featured_items": {
-      "duplicata_viva": { "title": "Duplicata Viva", "category": "Recebíveis / Arbitrum / USDG", "description": "Fornecedor antecipa duplicata brasileira só depois da confirmação do sacado; agentes dão lance com garantia de primeira perda, investidores financiam frações, falta corta o vencedor primeiro." },
-      "sealed_flex": { "title": "SealedFlex", "category": "Zama FHE / prova BSC testnet", "description": "Leituras criptografadas somadas no escuro; KMS revelou só o booleano da meta numa prova real de 27 transações na BSC testnet. Pagamento confidencial por participante." },
-      "agente_local": { "title": "Agente Local Auditável", "category": "Agente local / prova assinada", "description": "Documento sensível fica dentro da empresa: leitor isolado, portão de permissão, aprovação humana presa ao hash e cadeia de prova Ed25519 com verificador independente." },
-      "especialista": { "title": "Especialista Assistido", "category": "Mesa de revisão / humano assina", "description": "Agente prepara trabalho profissional com fonte ao lado de cada campo, marca incerteza em vez de chutar, humano aprova e assina; correções viram evals." }
+      "duplicata_viva": { "title": "Duplicata Viva", "category": "Recebíveis / Arbitrum / USDG", "description": "Fornecedor antecipa duplicata brasileira só depois da confirmação do sacado; agentes dão lance com garantia de primeira perda, investidores financiam frações, falta corta o vencedor primeiro." , "mini_nodes": "Nota|Sacado|Lance|Escrow|Paga" },
+      "sealed_flex": { "title": "SealedFlex", "category": "Zama FHE / prova BSC testnet", "description": "Leituras criptografadas somadas no escuro; KMS revelou só o booleano da meta numa prova real de 27 transações na BSC testnet. Pagamento confidencial por participante." , "mini_nodes": "Medidor|Selado|Soma|Meta|Payout" },
+      "agente_local": { "title": "Agente Local Auditável", "category": "Agente local / prova assinada", "description": "Documento sensível fica dentro da empresa: leitor isolado, portão de permissão, aprovação humana presa ao hash e cadeia de prova Ed25519 com verificador independente." , "mini_nodes": "Doc|Leitor|Portão|Aprova|Prova" },
+      "especialista": { "title": "Especialista Assistido", "category": "Mesa de revisão / humano assina", "description": "Agente prepara trabalho profissional com fonte ao lado de cada campo, marca incerteza em vez de chutar, humano aprova e assina; correções viram evals." , "mini_nodes": "Fonte|Preparo|Dúvida|Revisão|Assina" }
     },
+    "view_project": "Ver projeto →",
     "personal_title": "PROJETOS PROPRIETÁRIOS & HACKATHONS",
     "personal_subtitle": "Protocolos descentralizados, RWA, aplicações consumer e analytics de alta performance.",
     "personal_items": {

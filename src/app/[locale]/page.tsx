@@ -1,5 +1,6 @@
 import { AIKnowledgeSection } from "@/components/AIKnowledgeSection";
 import { SystemDesignSection } from "@/components/SystemDesignSection";
+import MiniArchitecture from "@/components/projects/MiniArchitecture";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -160,34 +161,6 @@ export default function HomePage() {
 
 
 
-      {/* Four new mechanisms with interactive pages */}
-      <section className="space-y-8 border-t-4 border-black pt-10 w-full">
-        <div className="space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-black uppercase text-black tracking-tight">{tProjects("featured_title")}</h2>
-          <p className="font-bold text-base sm:text-lg text-black">{tProjects("featured_subtitle")}</p>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-5">
-          {[
-            { key: "duplicata_viva", slug: "duplicata-viva", accent: "#14532d", paper: "#f3ead2", stamp: "R$ 100k → R$ 93,450" },
-            { key: "sealed_flex", slug: "sealed-flex", accent: "#b45309", paper: "#fdf3e3", stamp: "27 tx / target met" },
-            { key: "agente_local", slug: "agente-local-auditavel", accent: "#7c2d12", paper: "#f7efe3", stamp: "Ed25519 proof chain" },
-            { key: "especialista", slug: "especialista-assistido", accent: "#0f766e", paper: "#eef6f1", stamp: "human signs" },
-          ].map((project) => (
-            <article key={project.key} className="border-4 border-black shadow-[6px_6px_0_#000]" style={{ background: project.paper }}>
-              <Link href={`/projetos/${project.slug}`} className="block p-5 sm:p-7 space-y-4 no-underline group h-full">
-                <div className="flex flex-wrap justify-between gap-3">
-                  <span className="font-mono text-xs font-black uppercase tracking-wider" style={{ color: project.accent }}>// {tProjects(`featured_items.${project.key}.category` as any)}</span>
-                  <span className="font-mono text-xs font-black uppercase border-2 border-black bg-white px-2 py-1">{project.stamp}</span>
-                </div>
-                <h3 className="text-2xl sm:text-4xl font-black leading-none group-hover:underline underline-offset-4 decoration-4">{tProjects(`featured_items.${project.key}.title` as any)}</h3>
-                <p className="text-base font-semibold leading-relaxed">{tProjects(`featured_items.${project.key}.description` as any)}</p>
-                <span className="inline-block font-black uppercase underline decoration-2">{tProjects("view_case")}</span>
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
  <AIKnowledgeSection />
 
 
@@ -319,6 +292,36 @@ export default function HomePage() {
 
 
 
+
+        {/* Quatro projetos: mini desenho interativo + descrição. Desktop um em cima do outro, celular carrossel. */}
+        <div className="flex overflow-x-auto pb-4 snap-x snap-mandatory -mx-6 px-6 gap-4 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-col sm:gap-0 sm:overflow-visible">
+          {[
+            { key: "duplicata_viva", slug: "duplicata-viva", accent: "#14532d", paper: "#f3ead2" },
+            { key: "sealed_flex", slug: "sealed-flex", accent: "#b45309", paper: "#fdf3e3" },
+            { key: "agente_local", slug: "agente-local-auditavel", accent: "#7c2d12", paper: "#f7efe3" },
+            { key: "especialista", slug: "especialista-assistido", accent: "#0f766e", paper: "#eef6f1" },
+          ].map((project, index) => (
+            <article key={project.key} className={`w-[85vw] shrink-0 snap-center sm:w-auto sm:shrink flex items-center gap-4 sm:gap-6 py-4 ${index > 0 ? "sm:border-t-2 sm:border-black" : ""}`}>
+              <div className="w-24 sm:w-36 shrink-0">
+                <MiniArchitecture
+                  nodes={tProjects(`featured_items.${project.key}.mini_nodes` as any).split("|")}
+                  accent={project.accent}
+                  paper={project.paper}
+                  label={tProjects(`featured_items.${project.key}.title` as any)}
+                  offset={index}
+                />
+              </div>
+              <div className="space-y-2 min-w-0">
+                <span className="text-xs font-black uppercase tracking-wider block opacity-80">// {tProjects(`featured_items.${project.key}.category` as any)}</span>
+                <h3 className="text-lg sm:text-2xl font-black leading-tight">{tProjects(`featured_items.${project.key}.title` as any)}</h3>
+                <p className="text-sm sm:text-base font-semibold leading-relaxed">{tProjects(`featured_items.${project.key}.description` as any)}</p>
+                <Link href={`/projetos/${project.slug}`} className="inline-block text-sm sm:text-base font-black uppercase underline decoration-2 hover:opacity-80">
+                  {tProjects("view_project")}
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
 
         {/* DEMAIS 6 PROJETOS EM GRID / CARROSSEL NO MOBILE */}
         <div className="flex overflow-x-auto pb-6 pt-2 snap-x snap-mandatory -mx-6 px-6 gap-4 sm:mx-0 sm:px-0 sm:gap-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
