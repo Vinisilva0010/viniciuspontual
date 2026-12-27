@@ -1,6 +1,7 @@
 import { AIKnowledgeSection } from "@/components/AIKnowledgeSection";
 import { SystemDesignSection } from "@/components/SystemDesignSection";
 import MiniArchitecture from "@/components/projects/MiniArchitecture";
+import BlogHomeSection from "@/components/blog/BlogHomeSection";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -527,6 +528,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <BlogHomeSection />
     </div>
   );
 }

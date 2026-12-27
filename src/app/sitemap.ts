@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { blogPosts } from "@/lib/blog-posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://viniciuspontual.zanvexis.com";
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", changeFrequency: "weekly" as const, priority: 1.0 },
     { path: "/sobre", changeFrequency: "monthly" as const, priority: 0.9 },
     { path: "/contato", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/blog", changeFrequency: "daily" as const, priority: 0.9 },
     { path: "/faq", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/privacidade", changeFrequency: "yearly" as const, priority: 0.3 },
   ];
@@ -105,5 +107,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  for (const post of blogPosts) {
+    for (const locale of locales) {
+      sitemapEntries.push({
+        url: `${baseUrl}/${locale}/blog/${post.slug}`,
+        lastModified: new Date(post.date + "T12:00:00.000Z"),
+        changeFrequency: "monthly",
+        priority: 0.8,
+        alternates: { languages: { en: `${baseUrl}/en/blog/${post.slug}`, pt: `${baseUrl}/pt/blog/${post.slug}`, "x-default": `${baseUrl}/en/blog/${post.slug}` } },
+      });
+    }
+  }
   return sitemapEntries;
 }
