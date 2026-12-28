@@ -4,6 +4,21 @@ export type BlogDiagram = { accent:string; paper:string; en:{boxes:MechBox[];ste
 const labels=(pt:boolean)=>pt?{step:"Passo",of:"de",prev:"Voltar",next:"Avançar",play:"Rodar",pause:"Pausar",evidence:"Evidência"}:{step:"Step",of:"of",prev:"Back",next:"Next",play:"Play",pause:"Pause",evidence:"Evidence"};
 export { labels as blogDiagramLabels };
 export const blogDiagrams: Record<string,BlogDiagram> = {
+"an-address-is-not-a-proof":{accent:"#6d28d9",paper:"#f5f3ff",
+ en:{boxes:[{label:"Caller",sub:"chooses accounts"},{label:"Owner",sub:"who wrote the data"},{label:"Discriminator",sub:"which type"},{label:"PDA seeds",sub:"which instance"},{label:"Signer",sub:"who consented"}],
+ steps:[
+  {state:"PASS",title:"Caller passes the account list",body:"An address supplied by the caller proves nothing yet.",evidence:"accounts: chosen by caller\ntrust so far: none",active:0},
+  {state:"OWNER",title:"Fake vault fails the owner check",body:"Copied bytes deserialize cleanly. The owner is the attacker program.",evidence:"deserialize: ok\nowner check: REFUSED",active:1},
+  {state:"TYPE",title:"Discriminator separates account types",body:"A config account cannot stand in for a vault.",evidence:"type tag: checked\nwrong type: REFUSED",active:2},
+  {state:"SEEDS",title:"Seeds bind the instance to the authority",body:"A real vault of another user derives a different address.",evidence:"seeds: vault + authority\nother user vault: REFUSED",active:3},
+  {state:"SIGN",title:"Signer proves consent, body runs",body:"Public keys are public. Only the signature authorizes.",evidence:"authority signed: yes\nall checks pass -> execute",active:4}]},
+ pt:{boxes:[{label:"Quem chama",sub:"escolhe as contas"},{label:"Dono",sub:"quem escreveu o dado"},{label:"Discriminador",sub:"qual tipo"},{label:"Seeds PDA",sub:"qual instância"},{label:"Assinante",sub:"quem consentiu"}],
+ steps:[
+  {state:"PASSA",title:"Quem chama passa a lista de contas",body:"Endereço fornecido por quem chama ainda não prova nada.",evidence:"contas: escolhidas por quem chama\nconfiança até aqui: nenhuma",active:0},
+  {state:"DONO",title:"Cofre falso falha na conferência de dono",body:"Bytes copiados desserializam limpos. O dono é o programa do atacante.",evidence:"desserializa: ok\ndono: RECUSADO",active:1},
+  {state:"TIPO",title:"Discriminador separa tipos de conta",body:"Conta de configuração não entra no lugar de cofre.",evidence:"etiqueta de tipo: conferida\ntipo errado: RECUSADO",active:2},
+  {state:"SEEDS",title:"Seeds prendem a instância à autoridade",body:"Cofre real de outro usuário deriva endereço diferente.",evidence:"seeds: vault + autoridade\ncofre de outro: RECUSADO",active:3},
+  {state:"ASSINA",title:"Assinante prova consentimento, corpo roda",body:"Chave pública é pública. Só a assinatura autoriza.",evidence:"autoridade assinou: sim\ntudo passa -> executa",active:4}]}},
 "advance-plus-half-the-guarantee":{accent:"#14532d",paper:"#f3ead2",
  en:{boxes:[{label:"Supplier",sub:"R$100k receivable"},{label:"Payer",sub:"confirms debt"},{label:"Agents bid",sub:"advance + guarantee"},{label:"Escrow",sub:"funded in fractions"},{label:"Shortfall",sub:"guarantee cut first"}],
  steps:[
