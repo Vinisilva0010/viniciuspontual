@@ -4,6 +4,21 @@ export type BlogDiagram = { accent:string; paper:string; en:{boxes:MechBox[];ste
 const labels=(pt:boolean)=>pt?{step:"Passo",of:"de",prev:"Voltar",next:"Avançar",play:"Rodar",pause:"Pausar",evidence:"Evidência"}:{step:"Step",of:"of",prev:"Back",next:"Next",play:"Play",pause:"Pause",evidence:"Evidence"};
 export { labels as blogDiagramLabels };
 export const blogDiagrams: Record<string,BlogDiagram> = {
+"a-retry-is-not-a-second-payment":{accent:"#0f766e",paper:"#eef6f1",
+ en:{boxes:[{label:"Intent",sub:"key stored first"},{label:"Server claim",sub:"atomic, payload-bound"},{label:"Timeout",sub:"result unknown"},{label:"Retry",sub:"same key, same payload"},{label:"Replay",sub:"stored result, one debit"}],
+ steps:[
+  {state:"STORE",title:"Key is stored before the first send",body:"The key names the intent. A crash after sending cannot invent a new one.",evidence:"intent: payout 1,200, invoice 4417\nkey K stored before send",active:0},
+  {state:"CLAIM",title:"Server claims the key atomically",body:"Unique constraint plus payload hash decides who executes. Duplicates do not run in parallel.",evidence:"account + key: unique\npayload hash: bound",active:1},
+  {state:"TIMEOUT",title:"Payment commits, response is lost",body:"Timeout means unknown, not failed. The money may already have moved.",evidence:"server: committed\nagent knows: nothing yet",active:2},
+  {state:"RETRY",title:"Retry reuses the same key",body:"Same key and same payload is the same intent asking again. A new key would be a new payment.",evidence:"retry key: K\npayload: unchanged",active:3},
+  {state:"REPLAY",title:"Stored result returns, one debit total",body:"Same payout identifier. Same key with a different amount would be refused.",evidence:"debits: 1 x 1,200\nresult: replayed, not re-executed",active:4}]},
+ pt:{boxes:[{label:"Intenção",sub:"chave guardada antes"},{label:"Reivindicação",sub:"atômica, presa ao conteúdo"},{label:"Timeout",sub:"resultado desconhecido"},{label:"Repetição",sub:"mesma chave, mesmo conteúdo"},{label:"Devolução",sub:"resultado guardado, um débito"}],
+ steps:[
+  {state:"GUARDA",title:"Chave guardada antes do primeiro envio",body:"A chave nomeia a intenção. Queda depois do envio não inventa uma nova.",evidence:"intenção: pagamento 1.200, fatura 4417\nchave K guardada antes do envio",active:0},
+  {state:"REIVINDICA",title:"Servidor reivindica a chave atomicamente",body:"Restrição única mais hash do conteúdo decide quem executa. Duplicata não roda em paralelo.",evidence:"conta + chave: único\nhash do conteúdo: preso",active:1},
+  {state:"TIMEOUT",title:"Pagamento confirma, resposta se perde",body:"Timeout significa desconhecido, não falha. O dinheiro pode já ter se movido.",evidence:"servidor: confirmado\nagente sabe: nada ainda",active:2},
+  {state:"REPETE",title:"Repetição reutiliza a mesma chave",body:"Mesma chave e mesmo conteúdo é a mesma intenção perguntando de novo. Chave nova seria pagamento novo.",evidence:"chave da repetição: K\nconteúdo: inalterado",active:3},
+  {state:"DEVOLVE",title:"Resultado guardado volta, um débito no total",body:"Mesmo identificador de pagamento. Mesma chave com valor diferente seria recusada.",evidence:"débitos: 1 x 1.200\nresultado: devolvido, não reexecutado",active:4}]}},
 "an-address-is-not-a-proof":{accent:"#6d28d9",paper:"#f5f3ff",
  en:{boxes:[{label:"Caller",sub:"chooses accounts"},{label:"Owner",sub:"who wrote the data"},{label:"Discriminator",sub:"which type"},{label:"PDA seeds",sub:"which instance"},{label:"Signer",sub:"who consented"}],
  steps:[
