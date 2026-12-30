@@ -1,33 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "AutoOrigem — Phygital Anti-Counterfeiting & Solana Compressed NFT Passports",
-  description:
-    "Industrial supply chain authentication engine binding uncloneable NXP NTAG 424 DNA cryptographic NFC chips to Metaplex Bubblegum compressed NFTs on Solana.",
-  keywords: [
-    "Solana",
-    "RWA",
-    "Phygital",
-    "Metaplex Bubblegum",
-    "Compressed NFTs",
-    "Anchor",
-    "Rust",
-    "NFC NTAG 424 DNA",
-    "Supply Chain Security",
-    "Anti-Counterfeiting",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "AutoOrigem // Solana Phygital RWA Authentication Engine",
-    description:
-      "Deterministic physical-to-digital twin architecture fighting industrial counterfeiting with AES-128 dynamic SUN proofs and on-chain state trees.",
-    type: "article",
-    publishedTime: "2026-05-10T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("autenticacao-rwa-autopecas-solana", locale);
+}
 
 export default function AutoOrigemProjectPage() {
   const jsonLd = {

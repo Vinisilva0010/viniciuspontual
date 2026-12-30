@@ -1,32 +1,11 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Orquestração de Agentes — Self-Hosted Human-in-the-Loop AI Workspace in Rust",
-  description:
-    "Self-hosted multi-service workspace for autonomous AI agents and human teams. Enforces encrypted gateway key vaults, pre-reserved token budgets, irreversible action gates, and hash-chained audit trails.",
-  keywords: [
-    "AI Agent Orchestration",
-    "Human in the Loop",
-    "Rust",
-    "DevSecOps",
-    "Next.js",
-    "PostgreSQL",
-    "Docker Sandbox",
-    "Security Invariants",
-    "Audit Logging",
-    "Token Budgeting",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "Orquestração de Agentes // Zero-Trust Human-AI Collaboration Workspace",
-    description:
-      "A security-first agent execution runtime. Provider keys never leak, budget limits cannot be breached, and irreversible actions require cryptographic human approval.",
-    type: "article",
-    publishedTime: "2026-11-05T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("orquestracao-agentes", locale);
+}
 
 export default function AgentOrchestrationProjectPage() {
   const jsonLd = {

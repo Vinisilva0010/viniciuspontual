@@ -1,32 +1,11 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "LaunchProof — On-Chain Bundle Detection & Guarded Swaps for Solana",
-  description:
-    "Production-grade Solana smart contract and deterministic graph investigator built for the MLH Solana Hackathon (Nov 2026). Enforces 97-byte Ed25519 signed attestations and atomic in-transaction policy assertions on Pump.fun launches.",
-  keywords: [
-    "Solana",
-    "Pump.fun",
-    "Anti-Rugpull",
-    "Anchor Framework",
-    "Ed25519 Instruction",
-    "On-Chain Attestation",
-    "Sybil Detection",
-    "Model Context Protocol",
-    "MCP",
-    "MLH Hackathon",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "LaunchProof // On-Chain Bundled Launch Protection on Solana",
-    description:
-      "Stops creator sybil bundles before you buy. 2-hop funding graph investigation, 97-byte binary attestation, and atomic in-tx execution gates on Solana.",
-    type: "article",
-    publishedTime: "2026-11-09T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("launchproof", locale);
+}
 
 export default function LaunchProofProjectPage() {
   const jsonLd = {

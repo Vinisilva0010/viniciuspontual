@@ -1,32 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "InvoiceChain — Cross-Chain Freelance Invoicing & Solana Anchor State Settlement",
-  description:
-    "Decentralized billing infrastructure bridging KIRAPAY multi-chain payment rails with deterministic Solana Anchor smart contract invoice lifecycle verification.",
-  keywords: [
-    "Solana",
-    "Anchor",
-    "Rust",
-    "KIRAPAY",
-    "Cross-Chain Payments",
-    "USDC",
-    "Invoicing Protocol",
-    "Next.js 16",
-    "Freelance Finance",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "InvoiceChain // Solana & KIRAPAY Cross-Chain Invoicing",
-    description:
-      "Automated cross-chain payment links, Base-to-Solana state synchronization, and tamper-proof escrow invoice accounting in SVM bytecode.",
-    type: "article",
-    publishedTime: "2026-01-15T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("faturamento-kirapay-anchor-solana", locale);
+}
 
 export default function InvoiceChainProjectPage() {
   const jsonLd = {

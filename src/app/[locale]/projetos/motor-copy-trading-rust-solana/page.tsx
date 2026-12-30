@@ -1,32 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Solana HFT Copy Trading Engine — Low-Latency Asynchronous Execution in Rust",
-  description:
-    "Production-grade asynchronous copy-trading engine built with Rust, Tokio, and Solana SVM primitives. Sub-second target wallet log ingestion, versioned transaction assembly, and blockhash lifecycle management.",
-  keywords: [
-    "Solana",
-    "Rust",
-    "Tokio",
-    "HFT",
-    "Copy Trading",
-    "Versioned Transactions",
-    "Yellowstone gRPC",
-    "Jito MEV",
-    "Low Latency",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "Solana HFT Copy Trading Engine // Rust Low-Latency Systems",
-    description:
-      "Event-driven Solana copy-trading architecture decoupling WebSocket/gRPC ingestion from transaction execution pipelines via non-blocking channels.",
-    type: "article",
-    publishedTime: "2026-03-10T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("motor-copy-trading-rust-solana", locale);
+}
 
 export default function HftCopyTradingProjectPage() {
   const jsonLd = {

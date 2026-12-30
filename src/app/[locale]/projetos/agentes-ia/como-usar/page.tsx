@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import AdaptationCanvas from "./AdaptationCanvas";
 
-export const metadata: Metadata = {
-  title: "Using the agent-toolkit — what to edit per client",
-  description:
-    "The four files that change when adapting the toolkit to a new client. Everything else stays.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("agentes-ia/como-usar", locale);
+}
 
 export default function ComoUsarPage() {
   return (

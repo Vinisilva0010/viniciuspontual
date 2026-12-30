@@ -1,32 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Campus Points Protocol — Soulbound Academic Reputation on Solana Token-2022",
-  description:
-    "Decentralized student incentive and academic reputation infrastructure on Solana utilizing SPL Token-2022 Non-Transferable extensions and atomic CPI burn mechanics.",
-  keywords: [
-    "Solana",
-    "Token-2022",
-    "SPL Token",
-    "Non-Transferable",
-    "Soulbound Tokens",
-    "Anchor",
-    "Rust",
-    "Academic Reputation",
-    "Proof of Attendance",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "Campus Points // SPL Token-2022 Soulbound Reputation Engine",
-    description:
-      "Immutable merit binding, daily institutional quota governance, and single-instruction burn redemption on Solana Devnet.",
-    type: "article",
-    publishedTime: "2026-09-05T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("reputacao-academica-token-2022", locale);
+}
 
 export default function CampusPointsProjectPage() {
   const jsonLd = {

@@ -1,32 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Sinapse Protocol — Trustless Federated Medical AI Coordination on Solana",
-  description:
-    "Decentralized orchestration for federated learning in healthcare. Uses Anchor on Solana and Arcium MPC to verify diagnostic contributions without exposing raw patient records.",
-  keywords: [
-    "Federated Learning",
-    "Solana",
-    "Anchor",
-    "Rust",
-    "Medical AI",
-    "Arcium MPC",
-    "Colosseum Eternal",
-    "Bioinformatics",
-    "MedMNIST",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "Sinapse Protocol // Trustless Federated Medical AI on Solana",
-    description:
-      "On-chain contribution registry, automated reward distribution, and confidential score aggregation for distributed hospital neural networks.",
-    type: "article",
-    publishedTime: "2026-09-01T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("ia-medica-federada-solana", locale);
+}
 
 export default function SinapseProjectPage() {
   const jsonLd = {

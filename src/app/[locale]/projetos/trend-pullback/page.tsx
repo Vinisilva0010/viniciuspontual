@@ -1,31 +1,11 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "trend-pullback — Quantitative Research & Multi-Period Backtesting Engine in Rust",
-  description:
-    "Systematic trading research and automated alerting platform written in Rust. Enforces statistical alpha validation across multi-year out-of-sample periods and strict baseline hurdle rates before dispatching signals.",
-  keywords: [
-    "Quantitative Trading",
-    "Backtesting Engine",
-    "Rust",
-    "Algorithmic Trading",
-    "Technical Analysis",
-    "Stormer Traps",
-    "Paper Trading",
-    "Telegram Alerts",
-    "Next.js Dashboard",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "trend-pullback // Quantitative Trading Research Engine",
-    description:
-      "A zero-illusion trading engine. Every setup is rigorously backtested across development and validation periods, penalizing realistic fees and requiring proof of edge over random entries.",
-    type: "article",
-    publishedTime: "2026-11-01T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("trend-pullback", locale);
+}
 
 export default function TrendPullbackProjectPage() {
   const jsonLd = {
