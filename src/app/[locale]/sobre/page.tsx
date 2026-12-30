@@ -1,42 +1,20 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { alternatesFor, personJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About — Vinicius Pontual // Founder of Zanvexis & Systems Engineer",
-  description:
-    "Software engineer specialized in Solana, Rust, low-latency execution engines, and defensive security architectures. Founder of Zanvexis.",
-  openGraph: {
-    title: "About // Vinicius Pontual — Systems Engineering & Solana",
-    description:
-      "High-throughput infrastructure, deterministic smart contracts on Solana, and custom enterprise software.",
-    type: "profile",
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const pt = locale === "pt";
+  const title = pt ? "Sobre — Vinicius Silva Pontual | Agentes de IA, Rust e Solana" : "About — Vinicius Silva Pontual | AI Agents, Rust & Solana";
+  const description = pt
+    ? "Vinicius Silva Pontual, formado em B.S. em Ciências da Computação, fundador da Zanvexis. Agentes de IA, Rust, Solana e sistemas verificáveis em produção."
+    : "Vinicius Silva Pontual, B.S. in Computer Science, founder of Zanvexis. AI agents, Rust, Solana and verifiable production systems.";
+  return { title, description, alternates: alternatesFor("/sobre", locale), openGraph: { title, description, url: alternatesFor("/sobre", locale).canonical, type: "profile", images: [{ url: "/profile.jpg", alt: "Vinicius Silva Pontual" }] } };
+}
 
 export default function AboutPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Vinicius Pontual",
-    jobTitle: "Founder & Systems Engineer",
-    worksFor: {
-      "@type": "Organization",
-      name: "Zanvexis",
-    },
-    knowsAbout: [
-      "Solana SVM",
-      "Rust",
-      "Anchor",
-      "TypeScript",
-      "Python",
-      "Trading Bots",
-      "RWA",
-      "System Security",
-      "Bioinformatics",
-    ],
-    url: "https://zanvexis.com",
-  };
+  const jsonLd = personJsonLd;
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">

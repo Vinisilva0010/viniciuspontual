@@ -5,7 +5,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
  const {locale}=await params; const pt=locale==="pt";
  const title=pt?"Blog — Vinicius Silva Pontual":"Blog — Vinicius Silva Pontual";
  const description=pt?"Artigos técnicos sobre agentes de IA, computação criptografada e mecanismos de recebíveis. Mecanismo primeiro, exemplo calculado, limite declarado.":"Technical articles on AI agents, encrypted computation and receivables mechanisms. Mechanism first, worked example, limits stated.";
- return {title,description,alternates:{canonical:`https://viniciuspontual.zanvexis.com/${pt?"pt":"en"}/blog`,types:{"application/rss+xml":`https://viniciuspontual.zanvexis.com/${pt?"pt":"en"}/blog/rss.xml`}},openGraph:{title,description,type:"website",images:[{url:"/profile.jpg",alt:"Vinicius Silva Pontual"}]},twitter:{card:"summary",title,description}};
+ return {title,description,alternates:{canonical:`https://viniciuspontual.zanvexis.com/${pt?"pt":"en"}/blog`,languages:{en:"https://viniciuspontual.zanvexis.com/en/blog",pt:"https://viniciuspontual.zanvexis.com/pt/blog","x-default":"https://viniciuspontual.zanvexis.com/en/blog"},types:{"application/rss+xml":`https://viniciuspontual.zanvexis.com/${pt?"pt":"en"}/blog/rss.xml`}},openGraph:{title,description,type:"website",images:[{url:"/profile.jpg",alt:"Vinicius Silva Pontual"}]},twitter:{card:"summary",title,description}};
 }
 export default async function BlogPage({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params; const pt=locale==="pt";

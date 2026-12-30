@@ -1,17 +1,14 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { alternatesFor } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — Vinicius Pontual // Systems & Research Dossier",
-  description:
-    "Privacy policy and data governance practices governing the engineering portfolio and communication channels of Vinicius Pontual and Zanvexis.",
-  openGraph: {
-    title: "Privacy Policy // Vinicius Pontual & Zanvexis",
-    description:
-      "Data ingestion invariants, zero third-party tracker policy, and LGPD/GDPR compliance specifications.",
-    type: "article",
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const pt = locale === "pt";
+  const title = pt ? "Privacidade — Vinicius Silva Pontual" : "Privacy — Vinicius Silva Pontual";
+  const description = pt ? "Política de privacidade do portfólio de Vinicius Silva Pontual: dados coletados, finalidade e direitos LGPD." : "Privacy policy for the Vinicius Silva Pontual portfolio: data collected, purpose and LGPD/GDPR rights.";
+  return { title, description, alternates: alternatesFor("/privacidade", locale), openGraph: { title, description, url: alternatesFor("/privacidade", locale).canonical, type: "website", images: [{ url: "/profile.jpg", alt: "Vinicius Silva Pontual" }] } };
+}
 
 export default function PrivacyPolicyPage() {
   const jsonLd = {

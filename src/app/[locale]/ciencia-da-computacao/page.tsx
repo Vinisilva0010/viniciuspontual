@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const description = pt
     ? "Tudo que aprendi na faculdade de Ciência da Computação, assunto por assunto: o problema real, o mecanismo desenhado, onde aparece no trabalho e o erro de quem não sabe."
     : "Everything I learned in my Computer Science degree, topic by topic: the real problem, the mechanism drawn out, where it shows up in the work, and the mistake made by whoever does not know it.";
-  return { title, description, alternates: { canonical: `https://viniciuspontual.zanvexis.com/${pt ? "pt" : "en"}/ciencia-da-computacao`, languages: { en: "https://viniciuspontual.zanvexis.com/en/ciencia-da-computacao", pt: "https://viniciuspontual.zanvexis.com/pt/ciencia-da-computacao" } }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: `https://viniciuspontual.zanvexis.com/${pt ? "pt" : "en"}/ciencia-da-computacao`, languages: { en: "https://viniciuspontual.zanvexis.com/en/ciencia-da-computacao", pt: "https://viniciuspontual.zanvexis.com/pt/ciencia-da-computacao", "x-default": "https://viniciuspontual.zanvexis.com/en/ciencia-da-computacao" } }, openGraph: { title, description, type: "website" } };
 }
 
 export default async function ComputerSciencePage({ params }: { params: Promise<{ locale: string }> }) {

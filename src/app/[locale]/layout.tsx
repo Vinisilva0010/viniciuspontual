@@ -9,8 +9,8 @@ import Footer from "@/components/layout/Footer";
 import "../globals.css";
 
 const DESCRIPTIONS: Record<string, string> = {
-  pt: "Engenharia de software focada em sistemas de alta performance, blockchain e arquiteturas seguras.",
-  en: "Software engineering focused on high-performance systems, blockchain and secure architectures.",
+  pt: "Vinicius Silva Pontual — engenheiro de agentes de IA em Rust e Solana. Sistemas verificáveis, guardrails determinísticos e infraestrutura blockchain em produção.",
+  en: "Vinicius Silva Pontual — AI agent engineer working in Rust and Solana. Verifiable systems, deterministic guardrails and production blockchain infrastructure.",
 };
 
 export async function generateMetadata({
@@ -19,10 +19,18 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const description = DESCRIPTIONS[locale] ?? DESCRIPTIONS.en;
+  const title = "Vinicius Silva Pontual | AI Agent Engineer — Rust & Solana";
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://viniciuspontual.zanvexis.com"),
-    title: "Vinicius Silva Pontual | AI Agent Engineer",
-    description: DESCRIPTIONS[locale] ?? DESCRIPTIONS.en,
+    title: { default: title, template: "%s" },
+    description,
+    keywords: ["AI agent engineer", "Rust", "Solana", "smart contracts", "backend engineer", "Vinicius Silva Pontual", "Zanvexis"],
+    authors: [{ name: "Vinicius Silva Pontual", url: "https://viniciuspontual.zanvexis.com" }],
+    creator: "Vinicius Silva Pontual",
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+    openGraph: { title, description, siteName: "Vinicius Silva Pontual", locale: locale === "pt" ? "pt_BR" : "en_US", type: "website", images: [{ url: "/profile.jpg", alt: "Vinicius Silva Pontual" }] },
+    twitter: { card: "summary_large_image", title, description, creator: "@vini77pontual", images: ["/profile.jpg"] },
   };
 }
 

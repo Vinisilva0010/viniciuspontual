@@ -18,7 +18,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string;s
   description:c.description,
   keywords:post.tags,
   authors:[{name:blogAuthor.name,url:`https://viniciuspontual.zanvexis.com/${loc}`}],
-  alternates:{canonical:url,languages:{en:`https://viniciuspontual.zanvexis.com/en/blog/${post.slug}`,pt:`https://viniciuspontual.zanvexis.com/pt/blog/${post.slug}`}},
+  alternates:{canonical:url,languages:{en:`https://viniciuspontual.zanvexis.com/en/blog/${post.slug}`,pt:`https://viniciuspontual.zanvexis.com/pt/blog/${post.slug}`,"x-default":`https://viniciuspontual.zanvexis.com/en/blog/${post.slug}`}},
   openGraph:{title:c.title,description:c.description,url,type:"article",publishedTime:post.date,modifiedTime:post.updated??post.date,authors:[blogAuthor.name],tags:post.tags,section:c.category,images:[{url:"/profile.jpg",alt:blogAuthor.name}]},
   twitter:{card:"summary",title:c.title,description:c.description,images:["/profile.jpg"]},
  };
@@ -32,7 +32,7 @@ export default async function BlogPostPage({params}:{params:Promise<{locale:stri
  const newer=idx>0?sortedBlogPosts[idx-1]:undefined;
  const older=idx<sortedBlogPosts.length-1?sortedBlogPosts[idx+1]:undefined;
  const related=post.related.map(getBlogPost).filter(Boolean);
- const jsonLd={"@context":"https://schema.org","@type":"BlogPosting",headline:c.title,description:c.description,datePublished:post.date,dateModified:post.updated??post.date,author:{"@type":"Person",name:blogAuthor.name},keywords:post.tags.join(", "),articleSection:c.category,inLanguage:pt?"pt-BR":"en",mainEntityOfPage:`https://viniciuspontual.zanvexis.com/${locale}/blog/${post.slug}`};
+ const jsonLd={"@context":"https://schema.org","@type":"BlogPosting",headline:c.title,description:c.description,datePublished:post.date,dateModified:post.updated??post.date,author:{"@type":"Person",name:blogAuthor.name,url:"https://viniciuspontual.zanvexis.com",sameAs:["https://www.linkedin.com/in/vinicius-pontual-dev","https://github.com/Vinisilva0010","https://x.com/vini77pontual"]},image:"https://viniciuspontual.zanvexis.com/profile.jpg",publisher:{"@type":"Person",name:blogAuthor.name},keywords:post.tags.join(", "),articleSection:c.category,inLanguage:pt?"pt-BR":"en",mainEntityOfPage:`https://viniciuspontual.zanvexis.com/${locale}/blog/${post.slug}`};
 
  return <main className="mx-auto w-full min-w-0 max-w-6xl px-4 sm:px-6 py-10">
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
