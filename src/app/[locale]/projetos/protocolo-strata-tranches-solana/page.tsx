@@ -1,12 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "STRATA Protocol — On-Chain FIDC Tranche Isolation on Solana",
-  description:
-    "Smart contract architecture in Rust/Anchor routing onchain capital into Brazilian structured credit via deterministic senior/junior tranche isolation.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("protocolo-strata-tranches-solana", locale);
+}
 
 export default function StrataProjectPage() {
   const jsonLd = {

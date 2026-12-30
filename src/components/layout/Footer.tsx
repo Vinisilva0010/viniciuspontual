@@ -248,6 +248,12 @@ export default function Footer() {
             {locale === "pt" ? "Ciência da Computação" : "Computer Science"}
           </Link>
           <Link
+            href="/projetos"
+            className="font-mono !text-neutral-300 text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline hover:!text-white"
+          >
+            {locale === "pt" ? "Projetos" : "Projects"}
+          </Link>
+          <Link
             href="/projetos/agentes-ia"
             className="font-mono !text-neutral-300 text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline hover:!text-white"
           >

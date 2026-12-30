@@ -1,32 +1,11 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "review-harness — Autonomous PR Review & Security Engine for AI-Generated Code",
-  description:
-    "Production-grade CI/CD gatekeeper and Rust CLI orchestrating tiered risk analysis, deterministic security scanners (Gitleaks, cargo-audit), and budgeted LLM review for pull requests.",
-  keywords: [
-    "AI Code Review",
-    "DevSecOps",
-    "GitHub Actions",
-    "Rust",
-    "Pull Request Security",
-    "Gitleaks",
-    "cargo-audit",
-    "Gemini API",
-    "Claude Code Review",
-    "Autonomous Agents",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "review-harness // Autonomous PR Review & Security Gatekeeper",
-    description:
-      "Deterministic CI/CD pipeline preventing AI-generated code bloat from bypassing human audits. Free static checks first, budgeted LLMs on demand.",
-    type: "article",
-    publishedTime: "2026-10-20T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("review-harness", locale);
+}
 
 export default function ReviewHarnessProjectPage() {
   const jsonLd = {

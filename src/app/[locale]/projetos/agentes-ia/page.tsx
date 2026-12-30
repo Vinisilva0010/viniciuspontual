@@ -1,20 +1,10 @@
 import type { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import AgentFlowCanvas from "./AgentFlowCanvas";
 
-type Props = { params: { locale: string } };
-
-export function generateMetadata({ params }: Props): Metadata {
-  const url = "https://viniciuspontual.zanvexis.com/" + params.locale + "/projetos/agentes-ia";
-  const title = "AI Agent Orchestration at Scale — From 1 to 50+ Agents";
-  const description =
-    "How I design, build and deploy multi-agent systems: from small businesses running 2 or 3 agents to enterprises coordinating dozens, all with human oversight, per-tool least privilege, and infrastructure that costs almost nothing to run.";
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { title, description, url, type: "article", images: ["/projects/agent-sandbox.png"] },
-    twitter: { card: "summary_large_image", title, description, images: ["/projects/agent-sandbox.png"] },
-  };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("agentes-ia", locale);
 }
 
 const SECTIONS = [

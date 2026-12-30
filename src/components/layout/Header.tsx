@@ -30,14 +30,14 @@ export default function Navbar() {
   };
 
   const servicesLinks = [
-    { name: "Agentic AI & MCP Sandbox", href: "/servicos/agentic-ai" },
-    { name: "Backend & Systems Security", href: "/servicos/backend-security" },
-    { name: "Crypto & Solana Security", href: "/servicos/crypto-security" },
-    { name: "DeFi Protocols & Yield", href: "/servicos/defi-protocol" },
-    { name: "Enterprise Blockchain & RWA", href: "/servicos/enterprise-blockchain" },
-    { name: "Smart Contracts & Anchor Audits", href: "/servicos/smart-contracts-audits" },
-    { name: "HFT Trading & Arbitrage Bots", href: "/servicos/trading-bots" },
-    { name: "Wallet & Treasury Defense", href: "/servicos/wallet-treasury-security" },
+    { name: "Agentic AI & MCP Sandbox", href: "/projetos/agentes-ia" },
+    { name: "Backend & Systems Security", href: "/projetos/review-harness" },
+    { name: "Crypto & Solana Security", href: "/projetos/solana-access-control-sdk" },
+    { name: "DeFi Protocols & Yield", href: "/projetos/flash-loan-arbitragem-solana" },
+    { name: "Enterprise Blockchain & RWA", href: "/projetos/autenticacao-rwa-autopecas-solana" },
+    { name: "Smart Contracts & Anchor Audits", href: "/projetos/launchproof" },
+    { name: "HFT Trading & Arbitrage Bots", href: "/projetos/motor-copy-trading-rust-solana" },
+    { name: "Wallet & Treasury Defense", href: "/projetos/camada-identidade-ssi-solana" },
   ];
 
   const projectsLinks = [

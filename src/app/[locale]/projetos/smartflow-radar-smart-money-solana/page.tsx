@@ -1,32 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "SmartFlow — Automated Smart Money Radar & Wallet Intelligence on Solana",
-  description:
-    "Automated onchain intelligence engine analyzing Birdeye OHLCV data and Helius RPC feeds to discover, score, and alert insider wallets hours before tokens trend.",
-  keywords: [
-    "Solana",
-    "Smart Money",
-    "Birdeye API",
-    "Helius RPC",
-    "Onchain Analytics",
-    "Next.js 14",
-    "Supabase",
-    "Vercel Cron",
-    "Wallet Tracking",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "SmartFlow // Solana Automated Smart Money Discovery Engine",
-    description:
-      "Mathematical wallet scoring, peak detection algorithms, and real-time trade monitoring built for the Birdeye BIP Sprint 4 hackathon.",
-    type: "article",
-    publishedTime: "2026-02-20T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("smartflow-radar-smart-money-solana", locale);
+}
 
 export default function SmartFlowProjectPage() {
   const jsonLd = {

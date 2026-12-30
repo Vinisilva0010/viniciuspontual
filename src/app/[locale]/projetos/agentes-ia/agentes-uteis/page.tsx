@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import AgentsGridCanvas from "./AgentsGridCanvas";
 
-export const metadata: Metadata = {
-  title: "Agents that give your dev team its time back",
-  description:
-    "Six agents I build for engineering teams: code review, bug triage, dependency updates, on-call triage, PR summaries, docs sync. What each one does, when it's worth it, and where the risks are.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("agentes-ia/agentes-uteis", locale);
+}
 
 const AGENTS = [
   {

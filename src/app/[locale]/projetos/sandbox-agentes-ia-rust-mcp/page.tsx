@@ -1,33 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Aegis-Agent-Sandbox — Zero-Trust Security Middleware for Autonomous AI Agents in Rust",
-  description:
-    "Deterministic security proxy and execution sandbox built in Rust and Tokio. Intercepts Model Context Protocol (MCP) tool calls, enforces strict domain whitelists, and isolates headless CDP browser execution.",
-  keywords: [
-    "AI Agent Security",
-    "Model Context Protocol",
-    "MCP",
-    "Rust",
-    "Tokio",
-    "Axum",
-    "Chrome DevTools Protocol",
-    "CDP",
-    "Prompt Injection Defense",
-    "Zero Trust",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "Aegis-Agent-Sandbox // Deterministic AI Agent Security Middleware",
-    description:
-      "Preventing LLM hallucination exploits and untrusted CDP execution via Rust policy guardrails and compacted accessibility tree synthesis.",
-    type: "article",
-    publishedTime: "2026-03-20T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("sandbox-agentes-ia-rust-mcp", locale);
+}
 
 export default function AgentSandboxProjectPage() {
   const jsonLd = {

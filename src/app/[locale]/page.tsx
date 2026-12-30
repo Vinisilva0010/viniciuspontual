@@ -544,6 +544,7 @@ export default function HomePage() {
 
       <BlogHomeSection />
       <p className="font-mono text-sm font-bold text-neutral-600">
+        <Link href="/projetos" className="underline decoration-2 hover:text-black">Projetos / Projects</Link>{" · "}
         <Link href="/ciencia-da-computacao" className="underline decoration-2 hover:text-black">Ciência da Computação / Computer Science</Link>
       </p>
     </div>

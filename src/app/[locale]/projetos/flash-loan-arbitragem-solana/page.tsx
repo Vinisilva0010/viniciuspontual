@@ -1,33 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Solana Flash Loan Arbitrage Engine — Low-Level CPI Routing in Anchor",
-  description:
-    "Production-grade Solana smart contract executing atomic flash loan arbitrage across MarginFi V2, Raydium AMM V4, and Orca Whirlpool within a single transaction slot.",
-  keywords: [
-    "Solana",
-    "Flash Loan",
-    "Arbitrage",
-    "Anchor",
-    "Rust",
-    "MarginFi",
-    "Raydium AMM",
-    "Orca Whirlpool",
-    "Cross-Program Invocation",
-    "DeFi",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "Solana Flash Loan Arbitrage Engine // Atomic Multi-DEX Routing",
-    description:
-      "Low-level CPI orchestration using manual discriminators and strict on-chain slippage invariants across Solana liquidity pools.",
-    type: "article",
-    publishedTime: "2026-04-15T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("flash-loan-arbitragem-solana", locale);
+}
 
 export default function FlashLoanArbitrageProjectPage() {
   const jsonLd = {

@@ -1,33 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Enterprise Core Backend — High-Throughput Modular Architecture in Go & PostgreSQL",
-  description:
-    "Production-grade backend foundation for multi-tenant business systems. Built with Go 1.22+, pgx/v5, sqlc, and strict modular boundaries for authentication, RBAC, organizations, and immutable audit logs.",
-  keywords: [
-    "Go",
-    "Golang",
-    "PostgreSQL",
-    "pgx/v5",
-    "sqlc",
-    "RBAC",
-    "Multi-Tenant",
-    "Enterprise Architecture",
-    "Backend Foundation",
-    "Audit Logs",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "Enterprise Core Backend // Go 1.22+ & PostgreSQL Modular Backbone",
-    description:
-      "A reusable, high-performance foundation solving multi-tenant authentication, organizational hierarchies, and immutable audit trails for enterprise applications.",
-    type: "article",
-    publishedTime: "2026-02-10T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("plataforma-agendamento-financeiro-go", locale);
+}
 
 export default function EnterpriseCoreGoProjectPage() {
   const jsonLd = {

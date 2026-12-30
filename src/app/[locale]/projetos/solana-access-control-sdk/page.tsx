@@ -1,31 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Solana Dual Access Control & PDA Auth SDK — Rust & TypeScript Devkit",
-  description:
-    "Developer SDK providing composable dual access control, off-chain signature gating, and single-use Authorization PDA verification for Solana Anchor programs.",
-  keywords: [
-    "Solana SDK",
-    "Anchor Framework",
-    "Rust",
-    "TypeScript",
-    "Access Control",
-    "PDA Authorization",
-    "DeFi Security",
-    "Smart Contract Tooling",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "Solana Dual Access Control & PDA Auth SDK // Developer Tooling",
-    description:
-      "Dual-layer permissioning engine binding off-chain authorization pipelines with single-instruction PDA consumption macros on Solana.",
-    type: "article",
-    publishedTime: "2026-06-25T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("solana-access-control-sdk", locale);
+}
 
 export default function SolanaAccessControlSdkPage() {
   const jsonLd = {

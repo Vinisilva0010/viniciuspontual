@@ -1,32 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Octopus Crowd — Real-Time Sports Predictions & Oracle Merkle Proofs on Solana",
-  description:
-    "Skill-based fan prediction protocol utilizing TxLINE sports oracle SSE streams, Solana identity layer, and cryptographic Merkle proof verification.",
-  keywords: [
-    "Solana",
-    "TxLINE Oracle",
-    "Merkle Proofs",
-    "Next.js 16",
-    "Sports Prediction",
-    "Server-Sent Events",
-    "Neon Postgres",
-    "Fan Engagement",
-    "World Cup 2026",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "Octopus Crowd // Solana & TxLINE Live Prediction Engine",
-    description:
-      "Zero-stake fan engagement architecture turning live World Cup telemetry into cryptographically settled micro-challenges without regulatory sports betting liability.",
-    type: "article",
-    publishedTime: "2026-07-18T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("octopus-crowd-previsoes-esportivas", locale);
+}
 
 export default function OctopusCrowdProjectPage() {
   const jsonLd = {

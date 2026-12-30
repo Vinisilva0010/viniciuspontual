@@ -1,33 +1,11 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Muse Spark Kernel Challenge — 816B MoE Acceleration on NVIDIA H200",
-  description:
-    "High-performance CUDA kernels and SGLang runtime serving patch for Meta's 816B Muse Spark MoE on 8x NVIDIA H200 nodes. Benchmarking up to 2.58x speedups and zero-copy Marlin FP4 execution.",
-  keywords: [
-    "CUDA Kernels",
-    "NVIDIA H200",
-    "SGLang",
-    "Meta Muse Spark",
-    "Mixture of Experts",
-    "MoE",
-    "NVFP4",
-    "Marlin Quantization",
-    "Speculative Decoding",
-    "DFlash",
-    "High Performance Computing",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "Muse Spark Kernel Challenge // 816B MoE Acceleration on H200",
-    description:
-      "Low-level kernel engineering for Meta, Paradigm and Andromeda challenge. Up to 2.58x faster decode attention and zero-duplication Marlin MoE serving.",
-    type: "article",
-    publishedTime: "2026-11-05T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("muse-kernel-challenge", locale);
+}
 
 export default function MuseKernelChallengeProjectPage() {
   const jsonLd = {

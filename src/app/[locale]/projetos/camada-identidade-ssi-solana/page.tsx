@@ -1,33 +1,12 @@
 import { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "SSI Trust Layer — Self-Sovereign Identity & Authorization PDAs on Solana",
-  description:
-    "Institutional compliance and identity layer for Solana DeFi. Integrates Veramo W3C Verifiable Credentials with ephemeral Authorization PDAs in Anchor to verify KYC off-chain without leaking PII.",
-  keywords: [
-    "Solana",
-    "Self-Sovereign Identity",
-    "SSI",
-    "Verifiable Credentials",
-    "Anchor",
-    "Rust",
-    "W3C DID",
-    "Zero-Knowledge Proofs",
-    "Authorization PDA",
-    "DeFi Compliance",
-  ],
-  authors: [{ name: "Vinicius Pontual" }],
-  openGraph: {
-    title: "SSI Trust Layer // Solana Ephemeral Identity Architecture",
-    description:
-      "Off-chain W3C cryptographic verification paired with short-lived on-chain Authorization PDAs, preventing PII leakage on the Solana SVM.",
-    type: "article",
-    publishedTime: "2026-06-12T00:00:00.000Z",
-    authors: ["Vinicius Pontual"],
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return projectMetadata("camada-identidade-ssi-solana", locale);
+}
 
 export default function SSITrustLayerProjectPage() {
   const jsonLd = {
