@@ -1,7 +1,8 @@
 import { Link } from "@/i18n/routing";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { systemDesignEntries } from "@/components/SystemDesignSection";
 export default function Footer() {
+  const locale = useLocale();
   const tFooter = useTranslations("common.footer");
   const tSystemDesign = useTranslations("systemDesign");
   // "common" está aninhado dentro de projects.personal_items nos arquivos de mensagem (fase 3 vai mover).
@@ -239,6 +240,12 @@ export default function Footer() {
             className="font-mono !text-neutral-300 text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline hover:!text-white"
           >
             FAQ
+          </Link>
+          <Link
+            href="/ciencia-da-computacao"
+            className="font-mono !text-neutral-300 text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline hover:!text-white"
+          >
+            {locale === "pt" ? "Ciência da Computação" : "Computer Science"}
           </Link>
           <Link
             href="/projetos/agentes-ia"

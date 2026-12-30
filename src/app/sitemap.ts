@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog-posts";
+import { csTopics } from "@/lib/cs-topics";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://viniciuspontual.zanvexis.com";
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/sobre", changeFrequency: "monthly" as const, priority: 0.9 },
     { path: "/contato", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/blog", changeFrequency: "daily" as const, priority: 0.9 },
+    { path: "/ciencia-da-computacao", changeFrequency: "monthly" as const, priority: 0.5 },
     { path: "/faq", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/privacidade", changeFrequency: "yearly" as const, priority: 0.3 },
   ];
@@ -115,6 +117,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "monthly",
         priority: 0.8,
         alternates: { languages: { en: `${baseUrl}/en/blog/${post.slug}`, pt: `${baseUrl}/pt/blog/${post.slug}`, "x-default": `${baseUrl}/en/blog/${post.slug}` } },
+      });
+    }
+  }
+  for (const topic of csTopics) {
+    for (const locale of locales) {
+      sitemapEntries.push({
+        url: `${baseUrl}/${locale}/ciencia-da-computacao/${topic.slug}`,
+        lastModified,
+        changeFrequency: "monthly",
+        priority: 0.5,
+        alternates: { languages: { en: `${baseUrl}/en/ciencia-da-computacao/${topic.slug}`, pt: `${baseUrl}/pt/ciencia-da-computacao/${topic.slug}`, "x-default": `${baseUrl}/en/ciencia-da-computacao/${topic.slug}` } },
       });
     }
   }
