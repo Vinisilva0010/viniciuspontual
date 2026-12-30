@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: `${c.title} — ${loc === "pt" ? "Ciência da Computação" : "Computer Science"} — Vinicius Silva Pontual`,
     description: c.description,
-    alternates: { canonical: url, languages: { en: `https://viniciuspontual.zanvexis.com/en/ciencia-da-computacao/${topic.slug}`, pt: `https://viniciuspontual.zanvexis.com/pt/ciencia-da-computacao/${topic.slug}` } },
-    openGraph: { title: c.title, description: c.description, url, type: "article" },
+    alternates: { canonical: url, languages: { en: `https://viniciuspontual.zanvexis.com/en/ciencia-da-computacao/${topic.slug}`, pt: `https://viniciuspontual.zanvexis.com/pt/ciencia-da-computacao/${topic.slug}`, "x-default": `https://viniciuspontual.zanvexis.com/en/ciencia-da-computacao/${topic.slug}` } },
+    openGraph: { title: c.title, description: c.description, url, type: "article", images: [{ url: "/profile.jpg", alt: "Vinicius Silva Pontual" }] }, twitter: { card: "summary_large_image", title: c.title, description: c.description, images: ["/profile.jpg"] },
   };
 }
 
@@ -47,8 +47,10 @@ export default async function ComputerScienceTopicPage({ params }: { params: Pro
     ? { problem: "O problema real", mechanism: "O mecanismo, desenhado", math: "A matemática por trás", work: "Onde aparece no trabalho", mistake: "O erro de quem não sabe", back: "Todos os assuntos", prev: "Assunto anterior", next: "Próximo assunto" }
     : { problem: "The real problem", mechanism: "The mechanism, drawn out", math: "The math behind it", work: "Where it shows up in the work", mistake: "The mistake of whoever does not know it", back: "All topics", prev: "Previous topic", next: "Next topic" };
 
+  const jsonLd = { "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description, inLanguage: pt ? "pt-BR" : "en", mainEntityOfPage: `https://viniciuspontual.zanvexis.com/${loc}/ciencia-da-computacao/${topic.slug}`, author: { "@type": "Person", name: "Vinicius Silva Pontual", url: "https://viniciuspontual.zanvexis.com", sameAs: ["https://www.linkedin.com/in/vinicius-pontual-dev", "https://github.com/Vinisilva0010", "https://x.com/vini77pontual"] } };
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-4 sm:px-6 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="font-mono text-xs sm:text-sm font-black uppercase text-neutral-600">
         <Link href="/" className="underline decoration-2">Home</Link> <span aria-hidden>/</span>{" "}
         <Link href="/ciencia-da-computacao" className="underline decoration-2">{pt ? "Ciência da Computação" : "Computer Science"}</Link> <span aria-hidden>/</span>{" "}

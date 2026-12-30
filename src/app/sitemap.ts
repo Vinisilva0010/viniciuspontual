@@ -4,7 +4,7 @@ import { csTopics } from "@/lib/cs-topics";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://viniciuspontual.zanvexis.com";
-  const lastModified = new Date("2026-09-12T00:00:00.000Z");
+  const lastModified = new Date("2026-12-29T00:00:00.000Z");
 
   const locales = ["en", "pt"];
 
@@ -41,7 +41,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "trend-pullback",
     "orquestracao-agentes",
     "autenticacao-rwa-autopecas-demo",
+    "parity",
     "parity/arquitetura",
+    "veymark",
     "orquestracao-agentes/arquitetura",
     "veymark/arquitetura",
     "trend-pullback/arquitetura",

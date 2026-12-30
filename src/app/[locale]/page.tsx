@@ -1,3 +1,14 @@
+import type { Metadata } from "next";
+import { alternatesFor, personJsonLd, websiteJsonLd } from "@/lib/seo";
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const pt = locale === "pt";
+  const title = pt ? "Vinicius Silva Pontual | Engenheiro de Agentes de IA — Rust e Solana" : "Vinicius Silva Pontual | AI Agent Engineer — Rust & Solana";
+  const description = pt
+    ? "Engenheiro de software em São Paulo: agentes de IA com guardrails determinísticos, Rust, Solana e sistemas em produção. Projetos, blog técnico e fundamentos de Ciência da Computação."
+    : "Software engineer in São Paulo building AI agents with deterministic guardrails, Rust, Solana and production systems. Projects, technical blog and Computer Science fundamentals.";
+  return { title, description, alternates: alternatesFor("", locale), openGraph: { title, description, url: alternatesFor("", locale).canonical, type: "profile", images: [{ url: "/profile.jpg", alt: "Vinicius Silva Pontual" }] } };
+}
 import { AIKnowledgeSection } from "@/components/AIKnowledgeSection";
 import { SystemDesignSection } from "@/components/SystemDesignSection";
 import MiniArchitecture from "@/components/projects/MiniArchitecture";
@@ -8,12 +19,14 @@ import { Link } from "@/i18n/routing";
 
 
 export default function HomePage() {
+  const jsonLd = [personJsonLd, websiteJsonLd];
   const tAbout = useTranslations("about");
   const tSkills = useTranslations("skills");
   const tProjects = useTranslations("projects");
 
   return (
     <div className="space-y-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Perfil */}
       <section className="flex flex-col sm:flex-row items-start sm:items-center gap-8 pb-10 border-b-4 border-black">
         <div className="w-36 h-36 sm:w-44 sm:h-44 border-4 border-black bg-neutral-200 shrink-0 relative overflow-hidden">
@@ -530,6 +543,9 @@ export default function HomePage() {
       </section>
 
       <BlogHomeSection />
+      <p className="font-mono text-sm font-bold text-neutral-600">
+        <Link href="/ciencia-da-computacao" className="underline decoration-2 hover:text-black">Ciência da Computação / Computer Science</Link>
+      </p>
     </div>
   );
 }

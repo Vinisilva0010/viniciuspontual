@@ -1,17 +1,14 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { alternatesFor } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "FAQ — Technical & Operational Inquiries // Vinicius Pontual & Zanvexis",
-  description:
-    "Frequently asked questions regarding Solana development, custom trading bots, AI security middleware, enterprise systems, and Zanvexis engagement models.",
-  openGraph: {
-    title: "FAQ // Vinicius Pontual & Zanvexis Engineering",
-    description:
-      "Operational frameworks, smart contract deliverables, bot architectures, and engagement specifications.",
-    type: "website",
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const pt = locale === "pt";
+  const title = pt ? "Perguntas frequentes — Vinicius Silva Pontual" : "FAQ — Vinicius Silva Pontual";
+  const description = pt ? "Perguntas sobre agentes de IA, desenvolvimento Solana e Rust, sistemas backend e como trabalhar com Vinicius Silva Pontual e a Zanvexis." : "Questions about AI agents, Solana and Rust development, backend systems and working with Vinicius Silva Pontual and Zanvexis.";
+  return { title, description, alternates: alternatesFor("/faq", locale), openGraph: { title, description, url: alternatesFor("/faq", locale).canonical, type: "website", images: [{ url: "/profile.jpg", alt: "Vinicius Silva Pontual" }] } };
+}
 
 export default function FAQPage() {
   const faqSchema = {
