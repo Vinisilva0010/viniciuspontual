@@ -4,6 +4,21 @@ export type BlogDiagram = { accent:string; paper:string; en:{boxes:MechBox[];ste
 const labels=(pt:boolean)=>pt?{step:"Passo",of:"de",prev:"Voltar",next:"Avançar",play:"Rodar",pause:"Pausar",evidence:"Evidência"}:{step:"Step",of:"of",prev:"Back",next:"Next",play:"Play",pause:"Pause",evidence:"Evidence"};
 export { labels as blogDiagramLabels };
 export const blogDiagrams: Record<string,BlogDiagram> = {
+"overflow-is-a-decision":{accent:"#9a3412",paper:"#fdf0e6",
+ en:{boxes:[{label:"Amounts",sub:"u64 inputs"},{label:"Widen",sub:"u128 before multiply"},{label:"Checked ops",sub:"None, not wrap"},{label:"Refuse",sub:"typed error"},{label:"State",sub:"exact or unchanged"}],
+ steps:[
+  {state:"INPUT",title:"Every input fits in u64",body:"Deposit, total shares and total assets are all comfortable u64 values.",evidence:"deposit: 4,000,000,000\ntotal shares: 5,000,000,000",active:0},
+  {state:"WIDEN",title:"Multiply in u128, not u64",body:"The intermediate product exceeds u64 max. Widened, it stays exact.",evidence:"4e9 x 5e9 = 2e19\nu64 max: 1.844e19",active:1},
+  {state:"CHECK",title:"Checked add and subtract",body:"Overflow or underflow returns None instead of wrapping silently.",evidence:"balance max - 500, add 1,000\nunchecked: 499\nchecked: None",active:2},
+  {state:"REFUSE",title:"None becomes a typed error",body:"Returned before state is written. The transaction rolls back.",evidence:"error: arithmetic overflow\nstate written: none",active:3},
+  {state:"EXACT",title:"Exact shares minted",body:"20 billion shares, not the wrapped 1.55 billion.",evidence:"shares minted: 20,000,000,000\nwrapped path: 1,553,255,926",active:4}]},
+ pt:{boxes:[{label:"Valores",sub:"entradas u64"},{label:"Alarga",sub:"u128 antes de multiplicar"},{label:"Conferido",sub:"None, não volta"},{label:"Recusa",sub:"erro tipado"},{label:"Estado",sub:"exato ou inalterado"}],
+ steps:[
+  {state:"ENTRADA",title:"Cada entrada cabe em u64",body:"Depósito, cotas totais e ativos totais são valores u64 confortáveis.",evidence:"depósito: 4.000.000.000\ncotas totais: 5.000.000.000",active:0},
+  {state:"ALARGA",title:"Multiplica em u128, não u64",body:"O produto intermediário passa do máximo u64. Alargado, fica exato.",evidence:"4e9 x 5e9 = 2e19\nmáximo u64: 1,844e19",active:1},
+  {state:"CONFERE",title:"Soma e subtração conferidas",body:"Estouro ou falta devolve None em vez de dar a volta em silêncio.",evidence:"saldo máximo - 500, soma 1.000\nsem conferir: 499\nconferido: None",active:2},
+  {state:"RECUSA",title:"None vira erro tipado",body:"Devolvido antes de gravar estado. A transação desfaz tudo.",evidence:"erro: estouro aritmético\nestado gravado: nenhum",active:3},
+  {state:"EXATO",title:"Cotas exatas emitidas",body:"20 bilhões de cotas, não os 1,55 bilhão que deram a volta.",evidence:"cotas emitidas: 20.000.000.000\ncaminho com volta: 1.553.255.926",active:4}]}},
 "a-retry-is-not-a-second-payment":{accent:"#0f766e",paper:"#eef6f1",
  en:{boxes:[{label:"Intent",sub:"key stored first"},{label:"Server claim",sub:"atomic, payload-bound"},{label:"Timeout",sub:"result unknown"},{label:"Retry",sub:"same key, same payload"},{label:"Replay",sub:"stored result, one debit"}],
  steps:[
