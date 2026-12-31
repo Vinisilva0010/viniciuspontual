@@ -4,6 +4,21 @@ export type BlogDiagram = { accent:string; paper:string; en:{boxes:MechBox[];ste
 const labels=(pt:boolean)=>pt?{step:"Passo",of:"de",prev:"Voltar",next:"Avançar",play:"Rodar",pause:"Pausar",evidence:"Evidência"}:{step:"Step",of:"of",prev:"Back",next:"Next",play:"Play",pause:"Pause",evidence:"Evidence"};
 export { labels as blogDiagramLabels };
 export const blogDiagrams: Record<string,BlogDiagram> = {
+"processed-is-not-a-receipt":{accent:"#0e7490",paper:"#ecfeff",
+ en:{boxes:[{label:"Send",sub:"signature, no result yet"},{label:"Processed",sub:"one node, reversible"},{label:"Certificate",sub:"80% once or 60% twice"},{label:"Finalized",sub:"block cannot roll back"},{label:"Act",sub:"only with err null"}],
+ steps:[
+  {state:"SEND",title:"A signature is not a result",body:"sendTransaction returns a signature. The cluster may not have processed anything yet.",evidence:"signature: returned\nlanded: unknown",active:0},
+  {state:"PROCESSED",title:"One node saw it in its newest block",body:"That block can still be skipped. Processed is a preview, safe for display only.",evidence:"commitment: processed\nreversible: yes",active:1},
+  {state:"CERTIFY",title:"Validators certify the block",body:"80% of stake in one round, or 60% in each of two rounds, produces the finalization certificate.",evidence:"fast path: 80% x 1 round\nslow path: 60% x 2 rounds",active:2},
+  {state:"FINALIZED",title:"The block is final, about 150 ms later",body:"Confirmed reports the same block as finalized. Neither can roll back.",evidence:"commitment: finalized\nrollback: no",active:3},
+  {state:"ACT",title:"Check err, then release value",body:"A finalized transaction can still have failed. Credit, ship or unlock only when err is null.",evidence:"err: null -> act\nerr: set -> failed, do not act",active:4}]},
+ pt:{boxes:[{label:"Envio",sub:"assinatura, sem resultado"},{label:"Processado",sub:"um nó, reversível"},{label:"Certificado",sub:"80% uma vez ou 60% duas"},{label:"Finalizado",sub:"bloco não volta atrás"},{label:"Ação",sub:"só com err nulo"}],
+ steps:[
+  {state:"ENVIA",title:"Assinatura não é resultado",body:"sendTransaction devolve uma assinatura. A rede pode ainda não ter processado nada.",evidence:"assinatura: devolvida\npousou: desconhecido",active:0},
+  {state:"PROCESSADO",title:"Um nó viu no bloco mais novo dele",body:"Esse bloco ainda pode ser pulado. Processado é prévia, seguro só para exibir.",evidence:"compromisso: processed\nreversível: sim",active:1},
+  {state:"CERTIFICA",title:"Validadores certificam o bloco",body:"80% do stake numa rodada, ou 60% em cada uma de duas rodadas, produz o certificado de finalização.",evidence:"caminho rápido: 80% x 1 rodada\ncaminho lento: 60% x 2 rodadas",active:2},
+  {state:"FINALIZADO",title:"O bloco é final, cerca de 150 ms depois",body:"Confirmed reporta o mesmo bloco que finalized. Nenhum dos dois volta atrás.",evidence:"compromisso: finalized\nrollback: não",active:3},
+  {state:"AGE",title:"Confira o err, depois libere valor",body:"Transação finalizada ainda pode ter falhado. Credite, envie ou desbloqueie só com err nulo.",evidence:"err: null -> age\nerr: preenchido -> falhou, não age",active:4}]}},
 "overflow-is-a-decision":{accent:"#9a3412",paper:"#fdf0e6",
  en:{boxes:[{label:"Amounts",sub:"u64 inputs"},{label:"Widen",sub:"u128 before multiply"},{label:"Checked ops",sub:"None, not wrap"},{label:"Refuse",sub:"typed error"},{label:"State",sub:"exact or unchanged"}],
  steps:[
