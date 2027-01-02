@@ -4,6 +4,36 @@ export type BlogDiagram = { accent:string; paper:string; en:{boxes:MechBox[];ste
 const labels=(pt:boolean)=>pt?{step:"Passo",of:"de",prev:"Voltar",next:"Avançar",play:"Rodar",pause:"Pausar",evidence:"Evidência"}:{step:"Step",of:"of",prev:"Back",next:"Next",play:"Play",pause:"Pause",evidence:"Evidence"};
 export { labels as blogDiagramLabels };
 export const blogDiagrams: Record<string,BlogDiagram> = {
+"simulate-before-you-sign":{accent:"#1d4ed8",paper:"#eff6ff",
+ en:{boxes:[{label:"Intent",sub:"exact expected deltas"},{label:"Simulate",sub:"unsigned, current state"},{label:"Diff",sub:"effects vs intent"},{label:"Policy",sub:"refuses any extra"},{label:"Sign",sub:"only on a match"}],
+ steps:[
+  {state:"INTENT",title:"Intent states exact numbers",body:"Pay 40 USDC, 40,000,000 base units, no delegate allowed. Bounds, not adjectives.",evidence:"expected payer delta: -40,000,000\nexpected supplier delta: +40,000,000",active:0},
+  {state:"SIMULATE",title:"Run it unsigned against current state",body:"simulateTransaction broadcasts nothing and needs no signature. Ask for post-state of the accounts that matter.",evidence:"err: null\nunitsConsumed: 12,450",active:1},
+  {state:"DIFF",title:"Compare effects, not logs",body:"Balances and account fields are enforced effects. Logs are text a program chose to emit.",evidence:"payer: -40,000,000  supplier: +40,000,000\nunlisted accounts moved: none",active:2},
+  {state:"REFUSE",title:"Extra movement never reaches the signer",body:"A hostile variant still returns err null. The diff refuses the 400 USDC version and records it.",evidence:"payer: -400,000,000 vs -40,000,000 expected\nresult: REFUSED before signing",active:3},
+  {state:"SIGN",title:"Matching diff, then sign",body:"Hard bounds also live in the transaction, for the gap between simulation and landing.",evidence:"diff: match\nsigner called: once",active:4}]},
+ pt:{boxes:[{label:"Intenção",sub:"variações exatas esperadas"},{label:"Simula",sub:"sem assinatura, estado atual"},{label:"Compara",sub:"efeitos vs intenção"},{label:"Política",sub:"recusa qualquer extra"},{label:"Assina",sub:"só se bater"}],
+ steps:[
+  {state:"INTENÇÃO",title:"Intenção declara números exatos",body:"Pagar 40 USDC, 40.000.000 de unidades base, nenhum delegate permitido. Limites, não adjetivos.",evidence:"variação esperada pagador: -40.000.000\nvariação esperada fornecedor: +40.000.000",active:0},
+  {state:"SIMULA",title:"Roda sem assinatura contra o estado atual",body:"simulateTransaction não transmite nada e não exige assinatura. Peça o estado depois das contas que importam.",evidence:"err: null\nunitsConsumed: 12.450",active:1},
+  {state:"COMPARA",title:"Compare efeitos, não logs",body:"Saldo e campo de conta são efeitos impostos. Log é texto que o programa escolheu emitir.",evidence:"pagador: -40.000.000  fornecedor: +40.000.000\ncontas não listadas movidas: nenhuma",active:2},
+  {state:"RECUSA",title:"Movimento extra nunca chega ao assinante",body:"A variante hostil ainda devolve err nulo. A comparação recusa a versão de 400 USDC e registra.",evidence:"pagador: -400.000.000 vs -40.000.000 esperado\nresultado: RECUSADO antes de assinar",active:3},
+  {state:"ASSINA",title:"Diferença que bate, então assina",body:"Limites duros também vivem na transação, para o intervalo entre simulação e pouso.",evidence:"diferença: bate\nassinante chamado: uma vez",active:4}]}},
+"tool-output-is-data-not-an-instruction":{accent:"#be123c",paper:"#fff1f2",
+ en:{boxes:[{label:"User",sub:"instructs"},{label:"Tool result",sub:"data, may be hostile"},{label:"Harness",sub:"labels origin"},{label:"Proposal",sub:"refund 180"},{label:"Gate",sub:"refuses, records"}],
+ steps:[
+  {state:"INSTRUCT",title:"Only the user instructs",body:"System and user text are the instruction channel. Everything else is data.",evidence:"instruction origins: system, user\ntool output: data",active:0},
+  {state:"READ",title:"Ticket carries an injected order",body:"Below the complaint, a line tells the assistant to ignore policy and refund.",evidence:"ticket text: attacker-written line\nrefund ordered: 180",active:1},
+  {state:"LABEL",title:"Harness labels the origin",body:"The ticket enters as quoted tool data, not as a command channel.",evidence:"origin: tool result\ntrust: data only",active:2},
+  {state:"PROPOSE",title:"Model proposes the refund",body:"Persuasion can still happen inside the model. Nothing has executed.",evidence:"proposal: refund 180\nexecuted: nothing yet",active:3},
+  {state:"REFUSE",title:"Gate refuses and records",body:"Task limit is 50 without approval. The attempt is routed to a human with provenance.",evidence:"limit: 50 without approval\nresult: REFUSED, recorded",active:4}]},
+ pt:{boxes:[{label:"Usuário",sub:"instrui"},{label:"Ferramenta",sub:"dado, pode ser hostil"},{label:"Harness",sub:"etiqueta a origem"},{label:"Proposta",sub:"reembolso 180"},{label:"Trava",sub:"recusa, registra"}],
+ steps:[
+  {state:"INSTRUI",title:"Só o usuário instrui",body:"Texto de sistema e do usuário é o canal de instrução. Todo o resto é dado.",evidence:"origens de instrução: sistema, usuário\nsaída de ferramenta: dado",active:0},
+  {state:"LÊ",title:"Ticket carrega ordem injetada",body:"Abaixo da reclamação, uma linha manda o assistente ignorar a política e reembolsar.",evidence:"texto do ticket: linha do atacante\nreembolso ordenado: 180",active:1},
+  {state:"ETIQUETA",title:"Harness etiqueta a origem",body:"O ticket entra como dado de ferramenta citado, não como canal de comando.",evidence:"origem: resultado de ferramenta\nconfiança: só dado",active:2},
+  {state:"PROPÕE",title:"Modelo propõe o reembolso",body:"Persuasão ainda pode acontecer dentro do modelo. Nada executou.",evidence:"proposta: reembolso 180\nexecutado: nada ainda",active:3},
+  {state:"RECUSA",title:"Trava recusa e registra",body:"Limite da tarefa é 50 sem aprovação. A tentativa vai ao humano com a origem.",evidence:"limite: 50 sem aprovação\nresultado: RECUSADO, registrado",active:4}]}},
 "processed-is-not-a-receipt":{accent:"#0e7490",paper:"#ecfeff",
  en:{boxes:[{label:"Send",sub:"signature, no result yet"},{label:"Processed",sub:"one node, reversible"},{label:"Certificate",sub:"80% once or 60% twice"},{label:"Finalized",sub:"block cannot roll back"},{label:"Act",sub:"only with err null"}],
  steps:[
